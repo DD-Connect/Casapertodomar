@@ -30,7 +30,7 @@ Er staan geen `[NOG AANVULLEN]`-teksten meer zichtbaar op de site. Wel ontbreekt
 
 ### Privacyverklaring
 
-Herschreven voor Casa Perto do Mar (13 december 2026), op basis van de oude verklaring van DD connect marketing. Nu genoemd: Smoobu, Netlify, Mailchimp, Google Analytics 4 (na toestemming), Google Maps (na klik), Gmail, Privilege Home, de eigen film en Instagram-links. EN en DE zijn vertalingen; de Nederlandse versie is leidend. Nog na te lopen:
+Herschreven voor Casa Perto do Mar (13 december 2026), op basis van de oude verklaring van DD connect marketing. Nu genoemd: Smoobu, Vimexx (hosting in Nederland), Mailchimp, Google Analytics 4 (na toestemming), Google Maps (na klik), Gmail, Privilege Home, de eigen film en Instagram-links. EN en DE zijn vertalingen; de Nederlandse versie is leidend. Nog na te lopen:
 
 - **[NOG AANVULLEN] verantwoordelijke:** volledige namen en een correspondentieadres (en eventueel KvK-nummer) van Marcel en Dorine. Nu staat er alleen "Casa Perto do Mar, Marcel en Dorine" plus het adres van het huis.
 - **Privilege Home:** controleer of zij gastgegevens van jullie krijgen. Zo niet, haal ze uit artikel 3.
@@ -52,13 +52,15 @@ Overgenomen zoals in de pdf. Wat niet aansluit op de site of de opdracht:
 ### Smoobu
 
 - **Boekingsmodule werkt in alle drie de talen** (getest in de browser op `/`, `/en/` en `/de/`). Maar Smoobu stuurt alle drie door naar hetzelfde adres (`booking.smoobu.com/9A1022388`) en toont de velden ("Aankomst", "zoek") steeds in het Nederlands. De taal van de module stel je in Smoobu in; de site kan dat niet overschrijven.
-- **Doorsturen na een boeking / GA4:** of Smoobu na een geslaagde boeking naar een eigen bedankpagina kan sturen of een GA4-gebeurtenis kan afvuren, heb ik niet kunnen controleren (dat zit achter je Smoobu-login). Kijk in Smoobu bij de instellingen van de Booking Engine of er een "redirect-URL na boeking" of een veld voor Google Analytics is. Is dat er, dan kan je `/bedankt/` gebruiken. Zo niet, dan meet de site alleen de klik op de boekknop (`boek_klik`), niet de afgeronde boeking.
+- **Doorsturen na een boeking / GA4:** of Smoobu na een geslaagde boeking naar een eigen bedankpagina kan sturen of een GA4-gebeurtenis kan afvuren, heb ik niet kunnen controleren (dat zit achter je Smoobu-login). Kijk in Smoobu bij de instellingen van de Booking Engine of er een "redirect-URL na boeking" of een veld voor Google Analytics is. Is dat er, dan maak ik een bedankpagina aan. Zo niet, dan meet de site alleen de klik op de boekknop (`boek_klik`), niet de afgeronde boeking.
 - **Cookies van Smoobu:** de kalender en de module laden zonder toestemming, omdat ze nodig zijn om te boeken. De cookiemelding noemt Smoobu. Of Smoobu zelf cookies plaatst, heb ik niet kunnen vaststellen; zet het in elk geval in de privacyverklaring.
 
 ### Overig
 
 - **Prijzen:** de bedragen komen uit je opdracht. Controleer of ze gelijk zijn aan die in Smoobu.
 - **Domein:** de site gaat uit van `https://www.casapertodomar.com`. Wordt het een ander adres, pas dan `site` aan in `astro.config.mjs` en `SITE` in `src/i18n.ts`.
-- **`/reserveer`:** de doorverwijzing staat in `public/_redirects` en werkt pas op Netlify, niet lokaal.
+- **`/reserveer`:** de doorverwijzing staat in `public/.htaccess` en werkt pas bij Vimexx, niet lokaal.
+- **Vimexx:** controleer in je pakket of verwerkersovereenkomst de officiële bedrijfsnaam en dat de servers in Nederland staan; zo staat het nu in de privacyverklaring ("Vimexx B.V., Nederland"). Sluit ook de verwerkersovereenkomst af als Vimexx die aanbiedt.
+- **`.htaccess`:** getest kan pas worden als de site bij Vimexx staat. Werkt de site daarna niet (foutmelding 500), haal dan `.htaccess` tijdelijk weg en laat het me weten.
 - **Film:** 31 MB. Laadt pas na een klik, maar op een trage mobiele verbinding duurt starten even.
 - **Lettertype logo:** de naam staat in Cormorant Garamond (gratis, Open Font License). Season wordt niet meer gebruikt.

@@ -1,5 +1,0 @@
-# Korte link voor Instagram en e-mail: /reserveer gaat naar het boekingsblok op de Nederlandse pagina.
-/reserveer      /#boeken   301
-/reserveer/     /#boeken   301
-# Oude adressen zonder www sturen naar www (stel het hoofddomein ook in Netlify in).
-https://casapertodomar.com/*  https://www.casapertodomar.com/:splat  301!

@@ -41,7 +41,7 @@ Only if you click 'Accept' in the cookie notice do we use Google Analytics to me
 We never sell your data. We only share it with parties that help us run the website and the rental:
 
 - **Smoobu** (Smoobu GmbH, Germany): our booking system. The availability calendar and booking module on the website are provided by Smoobu, and Smoobu processes your booking details.
-- **Netlify** (Netlify, Inc., United States): hosts the website.
+- **Vimexx** (Vimexx B.V., the Netherlands): hosts the website on servers in the Netherlands.
 - **Mailchimp** (Intuit Inc., United States): sends our newsletter and stores the email addresses of subscribers.
 - **Google** (Google Ireland Limited): Google Analytics (only with your consent) and Google Maps (only if you click 'Show map'). We also use Gmail for our email.
 - **Privilege Home**, our Portuguese property manager in Olhão, insofar as necessary for your stay, for example collecting the tourist tax on arrival.

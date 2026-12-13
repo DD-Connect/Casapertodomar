@@ -1,6 +1,6 @@
 # Casa Perto do Mar – website
 
-Snelle, statische website (Astro) voor Casa Perto do Mar in Olhão, in het Nederlands (`/`), Engels (`/en/`) en Duits (`/de/`). Hij is gemaakt om op Netlify te draaien, met de code in GitHub.
+Snelle, statische website (Astro) voor Casa Perto do Mar in Olhão, in het Nederlands (`/`), Engels (`/en/`) en Duits (`/de/`). De code staat in GitHub (DD-Connect/Casapertodomar); de site draait bij Vimexx in Nederland.
 
 Zie ook [LIJSTEN.md](LIJSTEN.md): welke foto waar staat, wat nog ontbreekt en de punten om na te lopen.
 
@@ -76,24 +76,35 @@ npm run dev
 
 Open daarna http://localhost:4321. Met `npm run build` maak je de definitieve site in de map `dist/`.
 
-## Online zetten (GitHub + Netlify)
+## Online zetten bij Vimexx
 
-1. Maak een nieuwe (privé) repository op GitHub en zet deze map erin.
-2. Ga in Netlify naar **Add new site → Import an existing project** en kies de repository.
-3. De instellingen komen uit `netlify.toml`: build command `npm run build`, publish directory `dist`.
-4. Elke wijziging die je in GitHub opslaat, zet Netlify automatisch online.
+De site is na het bouwen een map met gewone bestanden (HTML, foto's, film, lettertypes). Die map zet je in `public_html` bij Vimexx. Er is geen database of PHP nodig.
 
-### Domein (DNS) naar Netlify
+### Elke keer dat de site verandert
 
-1. Netlify: **Domain management → Add a domain** → `casapertodomar.com`. Zet `www.casapertodomar.com` als primair domein.
-2. Bij je domeinregistrar, kies één van twee:
-   - **Makkelijkst:** zet de nameservers over naar de vier nameservers die Netlify je geeft.
-   - **Of** houd je eigen DNS en maak:
-     - een `A`-record voor `casapertodomar.com` naar `75.2.60.5`
-     - een `CNAME`-record voor `www` naar `<jouw-site>.netlify.app`
-3. Netlify regelt daarna zelf het SSL-certificaat (https). Dat kan tot een paar uur duren.
+1. Sla de wijziging op in GitHub Desktop (**Commit** en **Push origin**), zodat GitHub de laatste versie heeft.
+2. Bouw de site: `npm run build`. De complete site staat dan in de map `dist/`.
+3. Upload de **inhoud** van `dist/` (dus niet de map `dist` zelf) naar `public_html` bij Vimexx:
+   - **Via het Vimexx-paneel:** open je webhostingpakket → **Bestandsbeheer** → `public_html`. Upload de bestanden en mappen en kies "overschrijven" als daarom gevraagd wordt.
+   - **Via FTP** (handiger bij veel bestanden), bijvoorbeeld met FileZilla of Cyberduck. De FTP-gegevens vind je in je Vimexx-pakket.
+4. Zorg dat ook het verborgen bestand `.htaccess` meegaat. In de Finder zie je verborgen bestanden met **Cmd + Shift + .** (punt).
+5. Oude bestanden in `public_html/_astro/` mag je laten staan; ze kunnen geen kwaad. Wil je opruimen, verwijder dan de map `_astro` vóór het uploaden en upload hem daarna opnieuw.
 
-Let op: controleer het IP-adres in Netlify bij het toevoegen van het domein; Netlify toont daar het actuele adres.
+### Wat `.htaccess` doet
+
+Het bestand staat in `public/.htaccess` en gaat bij het bouwen mee naar `dist/`.
+
+- Stuurt alles door naar `https://www.casapertodomar.com` (met https en www).
+- Korte link voor Instagram en e-mail: `/reserveer` gaat naar het boekingsblok (`/#boeken`).
+- Een pagina die niet bestaat, toont de Nederlandse startpagina.
+- Bewaart foto's, lettertypes en de film lang in de browser van bezoekers, zodat de site snel blijft. HTML-pagina's worden steeds opnieuw opgehaald, zodat wijzigingen direct zichtbaar zijn.
+- Beveiligingsheaders (`nosniff`, `Referrer-Policy`).
+
+### Domein en SSL bij Vimexx
+
+1. Koppel `casapertodomar.com` aan je webhostingpakket (als het domein ook bij Vimexx staat, gebeurt dat meestal vanzelf).
+2. Zet in het Vimexx-paneel het gratis **SSL-certificaat (Let's Encrypt)** aan voor `casapertodomar.com` én `www.casapertodomar.com`. Doe dit vóór je `.htaccess` uploadt, anders stuurt de site door naar een https-adres zonder certificaat.
+3. Test daarna in een privévenster: `casapertodomar.com`, `http://casapertodomar.com` en `www.casapertodomar.com` moeten allemaal uitkomen op `https://www.casapertodomar.com/`.
 
 ### Oude WordPress-pagina doorsturen (301)
 
@@ -127,4 +138,4 @@ Zet de oude pagina daarna niet meer in menu's en laat de doorverwijzing minstens
 - **Formulieren:** alleen de nieuwsbrief in de footer, via Mailchimp (eigen formulier, geen Mailchimp-scripts). Er is geen contactformulier; gasten mailen of bellen.
 - **SEO:** per taal eigen titel en beschrijving, hreflang (met x-default naar NL), sitemap (`/sitemap-index.xml`), robots.txt, Open Graph-afbeelding en gestructureerde data (VacationRental, FAQPage, Organization).
 - **Lettertypes** (Nunito, Caveat, Cormorant Garamond) staan op de eigen server, dus zonder verbinding met Google Fonts.
-- **Geheimen:** er staan geen API-sleutels in de code. Als er ooit een koppeling met een sleutel nodig is: alleen als omgevingsvariabele in Netlify en via een Netlify Function.
+- **Geheimen:** er staan geen API-sleutels in de code. Als er ooit een koppeling met een sleutel nodig is, zet die dan nooit in de code of in GitHub; overleg dan eerst hoe dat veilig kan bij Vimexx.

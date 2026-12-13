@@ -41,7 +41,7 @@ Alleen als je in de cookiemelding op 'Accepteren' klikt, meten we met Google Ana
 We verkopen je gegevens nooit. We delen ze alleen met partijen die ons helpen de website en de verhuur te laten werken:
 
 - **Smoobu** (Smoobu GmbH, Duitsland): ons boekingssysteem. De beschikbaarheidskalender en de boekingsmodule op de website komen van Smoobu, en Smoobu verwerkt de gegevens van je boeking.
-- **Netlify** (Netlify, Inc., Verenigde Staten): host de website.
+- **Vimexx** (Vimexx B.V., Nederland): host de website op servers in Nederland.
 - **Mailchimp** (Intuit Inc., Verenigde Staten): verstuurt onze nieuwsbrief en bewaart de e-mailadressen van inschrijvers.
 - **Google** (Google Ireland Limited): Google Analytics (alleen na toestemming) en Google Maps (alleen als je op 'Toon kaart' klikt). Daarnaast gebruiken we Gmail voor onze e-mail.
 - **Privilege Home**, onze Portugese beheerder in Olhão, voor zover dat nodig is voor je verblijf, bijvoorbeeld de afrekening van de toeristenbelasting bij aankomst.
