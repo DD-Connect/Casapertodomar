@@ -1,0 +1,132 @@
+---
+// Basislayout voor elke pagina: meta-tags, hreflang, Open Graph, fonts, cookiemelding met Google Analytics (Consent Mode v2) en conversiemetingen.
+import '@fontsource-variable/nunito/wght.css';
+import '@fontsource/caveat/latin-400.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Symbolen from '../components/Symbolen.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ogBron from '../assets/fotos/dakterras-jacuzzi.jpg';
+import { t, ROUTES, LOCALE, SITE, GA_ID, alternatieven, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  soort: keyof (typeof ROUTES)['nl'];
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  opHome?: boolean;
+  balk?: boolean;
+}
+const { lang, soort, title, description, noindex = false, opHome = false, balk = false } = Astro.props;
+const tx = t(lang);
+const alts = alternatieven(soort);
+const canonical = SITE + ROUTES[lang][soort];
+const og = await getImage({ src: ogBron, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
+const ogUrl = new URL(og.src, SITE).href;
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  {description && <meta name="description" content={description} />}
+  {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+  {!noindex && alts.map((a) => <link rel="alternate" hreflang={a.lang} href={a.url} />)}
+  {!noindex && <link rel="alternate" hreflang="x-default" href={alts[0].url} />}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Casa Perto do Mar" />
+  <meta property="og:title" content={title} />
+  {description && <meta property="og:description" content={description} />}
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content={LOCALE[lang]} />
+  <meta property="og:image" content={ogUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={tx.meta.ogAlt} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script is:inline>
+    // Consent Mode v2: standaard alles geweigerd; Google Analytics laadt pas na 'Accepteren'.
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+  </script>
+  <slot name="head" />
+</head>
+<body class={balk ? 'heeft-balk' : undefined}>
+  <a class="skip" href="#inhoud">{tx.nav.skip}</a>
+  <Symbolen />
+  <Header lang={lang} talen={alts} opHome={opHome} />
+  <slot />
+  <Footer lang={lang} talen={alts} />
+
+  <div class="cookie" id="cookie" role="dialog" aria-modal="false" aria-labelledby="cookie-h">
+    <h2 id="cookie-h">{tx.cookies.titel}</h2>
+    <p>{tx.cookies.tekst} <a href={ROUTES[lang].privacy}>{tx.cookies.meer}</a></p>
+    <div class="knoppen">
+      <button class="btn" type="button" data-consent="granted">{tx.cookies.accepteren}</button>
+      <button class="btn btn--ghost" type="button" data-consent="denied">{tx.cookies.weigeren}</button>
+    </div>
+  </div>
+
+  <script is:inline define:vars={{ GA_ID, lang }}>
+    (function () {
+      var SLEUTEL = 'cpdm-consent';
+      var banner = document.getElementById('cookie');
+      var geladen = false;
+      function laadGA() {
+        if (geladen) return; geladen = true;
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+        var s = document.createElement('script');
+        s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', GA_ID, { anonymize_ip: true });
+      }
+      function kies(waarde) {
+        try { localStorage.setItem(SLEUTEL, waarde); } catch (e) {}
+        banner.classList.remove('open');
+        if (waarde === 'granted') laadGA();
+        else if (geladen) { gtag('consent', 'update', { analytics_storage: 'denied' }); }
+      }
+      var keuze = null;
+      try { keuze = localStorage.getItem(SLEUTEL); } catch (e) {}
+      if (keuze === 'granted') laadGA();
+      else if (keuze !== 'denied') banner.classList.add('open');
+      banner.querySelectorAll('[data-consent]').forEach(function (b) {
+        b.addEventListener('click', function () { kies(b.getAttribute('data-consent')); });
+      });
+      document.querySelectorAll('[data-cookie-open]').forEach(function (b) {
+        b.addEventListener('click', function () { banner.classList.add('open'); banner.querySelector('button').focus(); });
+      });
+
+      // Conversies: klikken op boekknoppen, e-mail, telefoon en Instagram, plus formulieren.
+      window.meet = function (naam, extra) {
+        if (!geladen) return;
+        var p = Object.assign({ taal: lang, transport_type: 'beacon' }, extra || {});
+        gtag('event', naam, p);
+      };
+      document.addEventListener('click', function (e) {
+        var el = e.target.closest && e.target.closest('a,button');
+        if (!el) return;
+        var naam = el.getAttribute('data-track');
+        var href = el.getAttribute('href') || '';
+        if (!naam && href.indexOf('mailto:') === 0) naam = 'email_klik';
+        if (!naam && href.indexOf('instagram.com') > -1) naam = 'instagram_klik';
+        if (naam) window.meet(naam, { plek: el.getAttribute('data-plek') || '' });
+      });
+      document.addEventListener('submit', function (e) {
+        var f = e.target;
+        if (f.matches('[data-track-form]')) window.meet(f.getAttribute('data-track-form'), { formulier: f.getAttribute('name') || '' });
+      });
+    })();
+  </script>
+</body>
+</html>

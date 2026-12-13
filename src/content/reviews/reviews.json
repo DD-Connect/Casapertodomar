@@ -1,0 +1,19 @@
+{
+  "_uitleg": "Reviews van gasten (in de originele taal, op alle drie de pagina's): voeg een review toe met naam, tekst, bron en eventueel een link; Google-reviews kun je hier later met de hand toevoegen.",
+  "reviews": [
+    {
+      "naam": "Monique, Illona, Ruksen en Lucilla",
+      "tekst": "Wat een prachtig huis met heerlijke energie! Wij hebben 4 dagen mogen genieten op deze authentieke plek met toch moderne faciliteiten. Alles is er om je comfortabel en op je gemak te voelen. Heerlijke bedden, schitterende badkamers, keuken met moderne apparatuur en niet te vergeten de jacuzzi: heerlijk na een dag van 15.000 stappen. Je voelt je direct thuis. Zowel in het huis, als in het schilderachtige Olhao. Heerlijke restaurantjes, alles op loopafstand, boottocht naar Armona (aanrader!) en vooral de gastvrije Portugezen. De eigenaren mogen oprecht trots zijn op deze plek. Wij hebben een onvergetelijke herinnering gemaakt en komen er zeker terug.",
+      "taal": "nl",
+      "bron": "Bijzonderplekje",
+      "link": ""
+    },
+    {
+      "naam": "Stefan & Danielle",
+      "tekst": "Wat een heerlijk leuk huis is dit! Midden in het gezellige Olhão. Je voelt je echt even tijdelijke bewoners van dit super leuke stadje. Alles is aanwezig in het huis en in de omgeving is alles op loopafstand. Het ontbreekt je aan niets en prachtig ingericht!",
+      "taal": "nl",
+      "bron": "Bijzonderplekje",
+      "link": ""
+    }
+  ]
+}

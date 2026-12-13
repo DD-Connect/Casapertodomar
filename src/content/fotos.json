@@ -1,0 +1,113 @@
+{
+  "_uitleg": "Fotovolgorde en alt-teksten per taal: 'galerij' = de 5 foto's bovenaan (eerste is de grote), 'alle' = volgorde in 'Bekijk alle foto's'. Bestanden staan in src/assets/fotos/.",
+  "galerij": [
+    "dakterras-jacuzzi",
+    "terras-bbq",
+    "woonkamer",
+    "slaapkamer-1",
+    "keuken"
+  ],
+  "alle": [
+    "dakterras-jacuzzi",
+    "jacuzzi",
+    "dakterras",
+    "terras",
+    "terras-bbq",
+    "woonkamer",
+    "keuken",
+    "slaapkamer-1",
+    "slaapkamer-2",
+    "badkamer",
+    "trap",
+    "hal",
+    "gang",
+    "voordeur"
+  ],
+  "alt": {
+    "dakterras-jacuzzi": {
+      "nl": "Dakterras met jacuzzi, loungeset en cactussen onder een strakblauwe lucht",
+      "en": "Roof terrace with hot tub, lounge set and cacti under a clear blue sky",
+      "de": "Dachterrasse mit Whirlpool, Loungemöbeln und Kakteen unter strahlend blauem Himmel"
+    },
+    "jacuzzi": {
+      "nl": "Jacuzzi op het dakterras met uitzicht op de lucht",
+      "en": "Hot tub on the roof terrace, open to the sky",
+      "de": "Whirlpool auf der Dachterrasse unter freiem Himmel"
+    },
+    "dakterras": {
+      "nl": "Witte balustrade en cactus op het dakterras boven de daken van Olhão",
+      "en": "White balustrade and cactus on the roof terrace above the rooftops of Olhão",
+      "de": "Weiße Brüstung und Kaktus auf der Dachterrasse über den Dächern von Olhão"
+    },
+    "terras": {
+      "nl": "Terras met eettafel onder een zonnedoek",
+      "en": "Terrace with dining table under a sun sail",
+      "de": "Terrasse mit Esstisch unter einem Sonnensegel"
+    },
+    "terras-bbq": {
+      "nl": "Overdekt terras met houten eettafel, roze stoelen en gemetselde BBQ",
+      "en": "Covered terrace with wooden dining table, pink chairs and a built-in barbecue",
+      "de": "Überdachte Terrasse mit Holztisch, rosa Stühlen und gemauertem Grill"
+    },
+    "woonkamer": {
+      "nl": "Lichte woonkamer met houten balkenplafond, terracotta vloer en bank",
+      "en": "Bright living room with wooden beamed ceiling, terracotta floor and sofa",
+      "de": "Helles Wohnzimmer mit Holzbalkendecke, Terrakottaboden und Sofa"
+    },
+    "keuken": {
+      "nl": "Witte keuken met ronde houten eettafel en rieten hanglamp",
+      "en": "White kitchen with round wooden dining table and rattan pendant lamp",
+      "de": "Weiße Küche mit rundem Holztisch und Rattan-Hängelampe"
+    },
+    "slaapkamer-1": {
+      "nl": "Slaapkamer met tweepersoonsbed, okergele sprei en houten plafond",
+      "en": "Bedroom with double bed, ochre bedspread and wooden ceiling",
+      "de": "Schlafzimmer mit Doppelbett, ockerfarbener Tagesdecke und Holzdecke"
+    },
+    "slaapkamer-2": {
+      "nl": "Tweede slaapkamer met bed en rieten lamp",
+      "en": "Second bedroom with bed and rattan lamp",
+      "de": "Zweites Schlafzimmer mit Bett und Rattanlampe"
+    },
+    "badkamer": {
+      "nl": "Badkamer met regendouche en ronde spiegel",
+      "en": "Bathroom with rain shower and round mirror",
+      "de": "Badezimmer mit Regendusche und rundem Spiegel"
+    },
+    "trap": {
+      "nl": "Terracotta trap langs een natuurstenen muur",
+      "en": "Terracotta staircase along a natural stone wall",
+      "de": "Terrakottatreppe entlang einer Natursteinmauer"
+    },
+    "hal": {
+      "nl": "Hal met houten deuren met traliewerk",
+      "en": "Hallway with wooden lattice doors",
+      "de": "Flur mit Holztüren mit Gitterwerk"
+    },
+    "gang": {
+      "nl": "Gang met gewelfd stenen plafond",
+      "en": "Corridor with a vaulted stone ceiling",
+      "de": "Gang mit gewölbter Steindecke"
+    },
+    "voordeur": {
+      "nl": "Houten voordeur van Casa Perto do Mar met klimop langs de witte gevel",
+      "en": "Wooden front door of Casa Perto do Mar with ivy along the white facade",
+      "de": "Holzhaustür der Casa Perto do Mar mit Efeu an der weißen Fassade"
+    },
+    "olhao-straatje": {
+      "nl": "Zonnig geplaveid straatje in het oude centrum van Olhão met witte en roze huisjes en planten in terracotta potten",
+      "en": "Sunny cobbled lane in Olhão's old town with white and pink houses and plants in terracotta pots",
+      "de": "Sonnige gepflasterte Gasse in der Altstadt von Olhão mit weißen und rosa Häusern und Pflanzen in Terrakottatöpfen"
+    },
+    "film-poster": {
+      "nl": "Stilstaand beeld uit de film: de voordeur van Casa Perto do Mar",
+      "en": "Still from the film: the front door of Casa Perto do Mar",
+      "de": "Standbild aus dem Film: die Haustür der Casa Perto do Mar"
+    },
+    "gang-gewelf": {
+      "nl": "Witte gang met gewelfde bakstenen plafonds, natuurstenen muur en houten bankjes met strandlakens",
+      "en": "White hallway with vaulted brick ceilings, a natural stone wall and wooden benches with beach towels",
+      "de": "Weißer Flur mit gewölbten Ziegeldecken, Natursteinwand und Holzbänken mit Strandtüchern"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "_uitleg": "Ausstattung (DE): 'highlights' = die großen Kärtchen mit Icon (Icon-Namen: jacuzzi, badkamer, tv, step, bbq, airco, koffie), 'alle' = die ausklappbare Liste, 'verder' = die Extras mit Augenzwinkern.",
+  "eyebrow": "Ausstattung",
+  "h2": "Alles für einen schönen Aufenthalt",
+  "highlights": [
+    { "icoon": "jacuzzi", "tekst": "Whirlpool auf der Dachterrasse" },
+    { "icoon": "badkamer", "tekst": "Zwei Badezimmer" },
+    { "icoon": "tv", "tekst": "3 Fernseher mit Netflix" },
+    { "icoon": "step", "tekst": "Zwei E-Scooter" },
+    { "icoon": "bbq", "tekst": "Grill auf der Terrasse" },
+    { "icoon": "airco", "tekst": "Klimaanlage" },
+    { "icoon": "koffie", "tekst": "Nespresso-Kaffeemaschine" }
+  ],
+  "alleLabel": "Gesamte Ausstattung",
+  "alle": ["Kostenloses WLAN im ganzen Haus", "Heizung", "Bettwäsche", "Handtücher", "Hamamtücher", "Schlafsofa", "Lounge-Ecke auf der Dachterrasse", "Heißluftfritteuse", "Geschirrspüler", "Backofen", "Mikrowelle", "Nespresso-Kaffeemaschine", "Waschmaschine"],
+  "verderTitel": "Und außerdem …",
+  "verder": ["ein gut gefüllter Schrittzähler (Olhão entdeckst du zu Fuß)", "ein Schwätzchen mit den Nachbarn"]
+}

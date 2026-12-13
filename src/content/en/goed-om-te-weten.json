@@ -1,0 +1,10 @@
+{
+  "_uitleg": "Good to know (EN): house rules, sleeping and cancellation/payment; everything is visible on the page.",
+  "eyebrow": "Good to know",
+  "h2": "Handy to know before you book",
+  "groepen": [
+    { "titel": "House rules", "punten": ["Check-in from 4 pm", "Check-out by 12 noon", "No pets allowed", "No smoking indoors", "Because of the steep stairs, not suitable for children under 4 or for people with limited mobility"] },
+    { "titel": "Sleeping", "punten": ["2 bedrooms: 1× double bed and 1× two single beds that can be pushed together", "Plus a sofa bed, for up to 5 guests", "2 floors with steep stairs"] },
+    { "titel": "Cancellation and payment", "punten": ["100% refund if you cancel up to 14 days before arrival", "Pay by iDEAL, Bancontact, Apple Pay, credit card or invoice (no later than 2 weeks before arrival)"] }
+  ]
+}

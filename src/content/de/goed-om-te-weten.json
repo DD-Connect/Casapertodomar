@@ -1,0 +1,10 @@
+{
+  "_uitleg": "Gut zu wissen (DE): Hausregeln, Schlafen und Stornierung/Zahlung; alles ist auf der Seite sichtbar.",
+  "eyebrow": "Gut zu wissen",
+  "h2": "Praktisch vor der Buchung",
+  "groepen": [
+    { "titel": "Hausregeln", "punten": ["Check-in ab 16:00 Uhr", "Check-out bis 12:00 Uhr", "Haustiere sind nicht erlaubt", "Rauchen im Haus ist nicht erlaubt", "Wegen der steilen Treppen nicht geeignet für Kinder unter 4 Jahren und für Menschen, die nicht gut zu Fuß sind"] },
+    { "titel": "Schlafen", "punten": ["2 Schlafzimmer: 1× Doppelbett und 1× zwei Einzelbetten, die sich zusammenstellen lassen", "Dazu ein Schlafsofa, für bis zu 5 Personen", "2 Etagen mit steilen Treppen"] },
+    { "titel": "Stornierung und Zahlung", "punten": ["100 % Rückerstattung bei Stornierung bis 14 Tage vor Anreise", "Zahlung per iDEAL, Bancontact, Apple Pay, Kreditkarte oder Rechnung (spätestens 2 Wochen vor Anreise)"] }
+  ]
+}

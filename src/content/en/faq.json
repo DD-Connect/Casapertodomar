@@ -1,0 +1,13 @@
+{
+  "_uitleg": "Frequently asked questions (EN): each question becomes an H3 with the answer below it and is also added to the FAQPage structured data.",
+  "eyebrow": "FAQ",
+  "h2": "Good question",
+  "vragen": [
+    { "vraag": "How do I get from the airport to the house?", "antwoord": "You can take a taxi or an Uber. The ride takes about 15–20 minutes and costs around €15–30." },
+    { "vraag": "Can I park in the street?", "antwoord": "You can park for free in the street, but there isn’t always a space. One street away there’s a car park where parking is affordable." },
+    { "vraag": "Is the house suitable for children?", "antwoord": "Yes, but because of the steep stairs not for children under 4." },
+    { "vraag": "Is the house suitable for people with limited mobility?", "antwoord": "Unfortunately not, because of the stairs." },
+    { "vraag": "Can I work there?", "antwoord": "Yes. There’s good Wi-Fi throughout the house, so it makes a great place to work. There are also plenty of nice coffee spots on the promenade where you can work." },
+    { "vraag": "Can I hold the dates for a while?", "antwoord": "Of course! Just send an email to casapertodomar@gmail.com." }
+  ]
+}

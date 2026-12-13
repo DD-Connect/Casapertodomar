@@ -1,0 +1,16 @@
+---
+// Pagina-opmaak voor de privacyverklaring en de algemene voorwaarden; bij EN en DE staat bovenaan dat de Nederlandse versie leidend is.
+import Layout from '../layouts/Layout.astro';
+import { t, ROUTES, type Lang } from '../i18n';
+interface Props { lang: Lang; soort: 'privacy' | 'voorwaarden' }
+const { lang, soort } = Astro.props;
+const tx = t(lang);
+const title = soort === 'privacy' ? tx.juridisch.privacyTitle : tx.juridisch.voorwaardenTitle;
+---
+<Layout lang={lang} soort={soort} title={title}>
+  <main id="inhoud" class="wrap pagina">
+    {lang !== 'nl' && <p class="vertaalnoot">{tx.juridisch.vertaalNoot}</p>}
+    <slot />
+    <p style="margin-top:40px"><a href={ROUTES[lang].home}>← {tx.juridisch.terug}</a></p>
+  </main>
+</Layout>

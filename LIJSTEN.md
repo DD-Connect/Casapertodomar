@@ -1,0 +1,64 @@
+# Lijsten: foto's, aan te vullen en na te lopen
+
+## 1. Foto's per blok
+
+Alle foto's staan in `src/assets/fotos/`. Tussen haakjes het originele bestand in de map *Foto's*.
+
+| Blok | Foto |
+|---|---|
+| Galerij, grote foto | `dakterras-jacuzzi.jpg` (_RAW7426) |
+| Galerij, klein | `terras-bbq.jpg` (_RAW7514), `woonkamer.jpg` (_RAW7543), `slaapkamer-1.jpg` (_RAW7215), `keuken.jpg` (_RAW7560) |
+| "Bekijk alle foto's" (14) | dakterras-jacuzzi, `jacuzzi.jpg` (_RAW7476), `dakterras.jpg` (_RAW7479), `terras.jpg` (_RAW7507), terras-bbq, woonkamer, keuken, slaapkamer-1, `slaapkamer-2.jpg` (_RAW7233), `badkamer.jpg` (_RAW7246), `trap.jpg` (_RAW7288), `hal.jpg` (_RAW7230), `gang.jpg` (_RAW7228), `voordeur.jpg` (_RAW7639) |
+| Het huis: "onze voordeur" | `voordeur.jpg` (_RAW7639) |
+| Het huis: "de buurt" | `olhao-straatje.jpg` (olhao-straatje-zon.jpg, bovenkant bijgesneden zodat het makelaarsbord wegvalt) |
+| Film: stilstaand beeld | `film-poster.jpg` (beeld uit de film op 15 seconden) |
+| Delen op social media (Open Graph) | `dakterras-jacuzzi.jpg`, automatisch bijgesneden tot 1200 × 630 |
+| Niet gebruikt | `azulejo.jpg` (01.jpg): staat klaar voor later |
+
+De film staat in `public/video/casa-perto-do-mar.mp4` (31 MB, 1280 × 720, 2:23). Hij laadt pas na een klik.
+
+## 2. Nog aan te vullen
+
+Er staan geen `[NOG AANVULLEN]`-teksten meer zichtbaar op de site. Wel ontbreekt nog:
+
+- **Link naar de reviews op Bijzonderplekje:** zet de URL bij `link` in `src/content/reviews/reviews.json`, dan wordt "Bijzonderplekje" klikbaar.
+- **Links naar jullie pagina's op Bijzonder Plekje en Spots & Spaces:** de logo's onderaan zijn nu niet klikbaar. Geef me de adressen, dan maak ik er links van.
+- **Google-reviews:** kun je later met de hand toevoegen in `reviews.json`.
+- **GA4-instellingen:** markeer in GA4 de belangrijkste gebeurtenissen als "Belangrijke gebeurtenis" (zie README).
+
+## 3. Punten om na te lopen (niet zelf aangepast)
+
+### Privacyverklaring
+
+Herschreven voor Casa Perto do Mar (13 december 2026), op basis van de oude verklaring van DD connect marketing. Nu genoemd: Smoobu, Netlify, Mailchimp, Google Analytics 4 (na toestemming), Google Maps (na klik), Gmail, Privilege Home, de eigen film en Instagram-links. EN en DE zijn vertalingen; de Nederlandse versie is leidend. Nog na te lopen:
+
+- **[NOG AANVULLEN] verantwoordelijke:** volledige namen en een correspondentieadres (en eventueel KvK-nummer) van Marcel en Dorine. Nu staat er alleen "Casa Perto do Mar, Marcel en Dorine" plus het adres van het huis.
+- **Privilege Home:** controleer of zij gastgegevens van jullie krijgen. Zo niet, haal ze uit artikel 3.
+- **Geboortedatum en -plaats:** komen uit artikel 3 van je algemene voorwaarden. Vraag je die echt (bijvoorbeeld voor de Portugese gastenregistratie)? Zo niet, haal ze uit beide teksten.
+- **Bewaartermijnen:** twee jaar voor berichten zonder boeking en 14 maanden voor Google Analytics zijn voorstellen. Stel Google Analytics in op 14 maanden (Beheer › Gegevensbewaring), of pas de tekst aan.
+- **Juridische check:** ik ben geen jurist. Laat de tekst bij twijfel nalezen, zeker omdat het huis in Portugal staat.
+
+### Algemene voorwaarden
+
+Overgenomen zoals in de pdf. Wat niet aansluit op de site of de opdracht:
+
+- **Toeristenbelasting:** de AV noemen "circa € 2,- p.p.p.n.", de site (uit je opdracht) "vanaf € 1,50".
+- **Boeken:** de AV zeggen "via het contactformulier of via e-mail", de site laat boeken via de boekingsmodule van Smoobu.
+- **Betalen:** de AV noemen alleen overschrijving, de site iDEAL, Bancontact, Apple Pay, creditcard of factuur.
+- **Annuleren:** de AV rekenen 25% bij annuleren binnen 14 dagen, de site zegt "100% terugbetaling tot 14 dagen voor aankomst". Dat spreekt elkaar niet tegen, maar de 25% staat niet op de pagina zelf.
+- **IBAN:** het rekeningnummer en de naam van de rekeninghouder staan nu openbaar op de site (`/voorwaarden/`). Overweeg of je dat wilt.
+- **Typefout:** in artikel 10 staat "Pinge Doce" (moet zijn: Pingo Doce). In de vertalingen heb ik Pingo Doce geschreven; de Nederlandse tekst is ongewijzigd.
+
+### Smoobu
+
+- **Boekingsmodule werkt in alle drie de talen** (getest in de browser op `/`, `/en/` en `/de/`). Maar Smoobu stuurt alle drie door naar hetzelfde adres (`booking.smoobu.com/9A1022388`) en toont de velden ("Aankomst", "zoek") steeds in het Nederlands. De taal van de module stel je in Smoobu in; de site kan dat niet overschrijven.
+- **Doorsturen na een boeking / GA4:** of Smoobu na een geslaagde boeking naar een eigen bedankpagina kan sturen of een GA4-gebeurtenis kan afvuren, heb ik niet kunnen controleren (dat zit achter je Smoobu-login). Kijk in Smoobu bij de instellingen van de Booking Engine of er een "redirect-URL na boeking" of een veld voor Google Analytics is. Is dat er, dan kan je `/bedankt/` gebruiken. Zo niet, dan meet de site alleen de klik op de boekknop (`boek_klik`), niet de afgeronde boeking.
+- **Cookies van Smoobu:** de kalender en de module laden zonder toestemming, omdat ze nodig zijn om te boeken. De cookiemelding noemt Smoobu. Of Smoobu zelf cookies plaatst, heb ik niet kunnen vaststellen; zet het in elk geval in de privacyverklaring.
+
+### Overig
+
+- **Prijzen:** de bedragen komen uit je opdracht. Controleer of ze gelijk zijn aan die in Smoobu.
+- **Domein:** de site gaat uit van `https://www.casapertodomar.com`. Wordt het een ander adres, pas dan `site` aan in `astro.config.mjs` en `SITE` in `src/i18n.ts`.
+- **`/reserveer`:** de doorverwijzing staat in `public/_redirects` en werkt pas op Netlify, niet lokaal.
+- **Film:** 31 MB. Laadt pas na een klik, maar op een trage mobiele verbinding duurt starten even.
+- **Lettertype logo:** de naam staat in Cormorant Garamond (gratis, Open Font License). Season wordt niet meer gebruikt.

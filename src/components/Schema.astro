@@ -1,0 +1,99 @@
+---
+// Gestructureerde data (JSON-LD) voor Google en AI-zoekmachines: VacationRental, FAQPage en Organization, per taal.
+import { getImage } from 'astro:assets';
+import fotos from '../content/fotos.json';
+import { t, voorzieningen, faq, prijzen, ROUTES, SITE, EMAIL, TELEFOON_LINK, INSTAGRAM, ADRES, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tx = t(lang);
+const vz = voorzieningen(lang);
+const fq = faq(lang);
+const url = SITE + ROUTES[lang].home;
+
+const bestanden = import.meta.glob<{ default: ImageMetadata }>('../assets/fotos/*.jpg', { eager: true });
+const fotoUrls = await Promise.all(
+  fotos.alle.slice(0, 8).map(async (naam) => {
+    const img = await getImage({ src: bestanden[`../assets/fotos/${naam}.jpg`].default, width: 1200, format: 'jpg', quality: 80 });
+    return new URL(img.src, SITE).href;
+  }),
+);
+
+const adres = {
+  '@type': 'PostalAddress',
+  streetAddress: ADRES.straat,
+  postalCode: ADRES.postcode,
+  addressLocality: ADRES.plaats,
+  addressRegion: ADRES.regio,
+  addressCountry: ADRES.land,
+};
+const kenmerken = [...vz.highlights.map((h) => h.tekst), ...vz.alle];
+const uniek = [...new Set(kenmerken)];
+
+const data = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'VacationRental',
+    '@id': `${SITE}/#accommodation`,
+    name: 'Casa Perto do Mar',
+    identifier: '122195/AL',
+    url,
+    description: tx.meta.description,
+    inLanguage: lang,
+    image: fotoUrls,
+    address: adres,
+    geo: { '@type': 'GeoCoordinates', latitude: ADRES.lat, longitude: ADRES.lng },
+    checkinTime: '16:00',
+    checkoutTime: '12:00',
+    priceRange: `€${prijzen.vanaf}–€${Math.max(...prijzen.periodes.map((p) => p.prijs))} / night`,
+    telephone: TELEFOON_LINK,
+    email: EMAIL,
+    containsPlace: {
+      '@type': 'Accommodation',
+      additionalType: 'House',
+      numberOfBedrooms: 2,
+      numberOfBathroomsTotal: 2,
+      numberOfRooms: 4,
+      occupancy: { '@type': 'QuantitativeValue', maxValue: 5 },
+      floorLevel: '0–2',
+      bed: [
+        { '@type': 'BedDetails', typeOfBed: 'Double', numberOfBeds: 1 },
+        { '@type': 'BedDetails', typeOfBed: 'Single', numberOfBeds: 2 },
+        { '@type': 'BedDetails', typeOfBed: 'Sofa bed', numberOfBeds: 1 },
+      ],
+      petsAllowed: false,
+      amenityFeature: uniek.map((naam) => ({ '@type': 'LocationFeatureSpecification', name: naam, value: true })),
+    },
+    makesOffer: {
+      '@type': 'Offer',
+      priceCurrency: 'EUR',
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: prijzen.vanaf, priceCurrency: 'EUR', unitCode: 'DAY', minPrice: prijzen.vanaf },
+      url: `${url}#boeken`,
+    },
+    sameAs: [INSTAGRAM],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: lang,
+    mainEntity: fq.vragen.map((v) => ({
+      '@type': 'Question',
+      name: v.vraag,
+      acceptedAnswer: { '@type': 'Answer', text: v.antwoord },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${SITE}/#organization`,
+    name: 'Casa Perto do Mar',
+    url: SITE + '/',
+    logo: `${SITE}/apple-touch-icon.png`,
+    email: EMAIL,
+    telephone: TELEFOON_LINK,
+    address: adres,
+    sameAs: [INSTAGRAM],
+  },
+];
+---
+<script type="application/ld+json" set:html={JSON.stringify(data)} />

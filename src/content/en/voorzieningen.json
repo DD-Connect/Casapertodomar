@@ -1,0 +1,18 @@
+{
+  "_uitleg": "Amenities (EN): 'highlights' = the large cards with an icon (icon names: jacuzzi, badkamer, tv, step, bbq, airco, koffie), 'alle' = the expandable list, 'verder' = the tongue-in-cheek extras.",
+  "eyebrow": "Amenities",
+  "h2": "Everything for a lovely stay",
+  "highlights": [
+    { "icoon": "jacuzzi", "tekst": "Hot tub on the roof terrace" },
+    { "icoon": "badkamer", "tekst": "Two bathrooms" },
+    { "icoon": "tv", "tekst": "3 TVs with Netflix" },
+    { "icoon": "step", "tekst": "Two electric scooters" },
+    { "icoon": "bbq", "tekst": "Barbecue on the terrace" },
+    { "icoon": "airco", "tekst": "Air conditioning" },
+    { "icoon": "koffie", "tekst": "Nespresso coffee machine" }
+  ],
+  "alleLabel": "All amenities",
+  "alle": ["Free Wi-Fi throughout the house", "Heating", "Bed linen", "Towels", "Hammam towels", "Sofa bed", "Lounge set on the roof terrace", "Air fryer", "Dishwasher", "Oven", "Microwave", "Nespresso coffee machine", "Washing machine"],
+  "verderTitel": "And also…",
+  "verder": ["a well-filled step counter (Olhão is best explored on foot)", "a chat with the neighbours"]
+}

@@ -1,0 +1,227 @@
+{
+  "_uitleg": "Alle deutschen Texte der Seite (Überschriften, Absätze, Buttons, Formular, Cookie-Hinweis, Footer); die Preise kommen aus src/content/prijzen.json.",
+  "meta": {
+    "title": "Casa Perto do Mar | Ferienhaus mit Whirlpool in Olhão, Algarve",
+    "description": "Renoviertes Fischerhaus in der historischen Altstadt von Olhão (Algarve) für bis zu 5 Personen: 2 Schlafzimmer, 2 Bäder und ein Whirlpool auf der Dachterrasse. Ab 150 € pro Nacht.",
+    "ogAlt": "Dachterrasse mit Whirlpool der Casa Perto do Mar in Olhão"
+  },
+  "nav": {
+    "skip": "Zum Inhalt",
+    "menuOpen": "Menü öffnen",
+    "menuClose": "Menü schließen",
+    "langLabel": "Sprache",
+    "book": "Aufenthalt buchen",
+    "items": [
+      {
+        "label": "Das Haus",
+        "href": "#het-huis"
+      },
+      {
+        "label": "Ausstattung",
+        "href": "#voorzieningen"
+      },
+      {
+        "label": "Verfügbarkeit & Buchung",
+        "href": "#boeken"
+      },
+      {
+        "label": "Lage",
+        "href": "#ligging"
+      },
+      {
+        "label": "Workation",
+        "href": "#workation"
+      },
+      {
+        "label": "Gut zu wissen",
+        "href": "#goed-om-te-weten"
+      },
+      {
+        "label": "Bewertungen",
+        "href": "#reviews"
+      },
+      {
+        "label": "Häufige Fragen",
+        "href": "#faq"
+      }
+    ]
+  },
+  "galerij": {
+    "label": "Fotos der Casa Perto do Mar",
+    "alleFotos": "Alle Fotos ansehen",
+    "notitie": "unsere Dachterrasse",
+    "dialoogTitel": "Alle Fotos",
+    "sluiten": "Schließen"
+  },
+  "kern": {
+    "eyebrow": "Ferienhaus · Olhão, Algarve",
+    "h1": "Casa Perto do Mar",
+    "lead": "Ein renoviertes Fischerhaus mitten in der Altstadt von Olhão, mit Whirlpool auf der Dachterrasse.",
+    "feiten": [
+      "Bis zu 5 Personen",
+      "2 Schlafzimmer",
+      "2 Bäder",
+      "Whirlpool auf der Dachterrasse",
+      "2 E-Scooter"
+    ],
+    "vanaf": "ab",
+    "perNacht": "pro Nacht",
+    "notitie": "Endreinigung inklusive!"
+  },
+  "boeken": {
+    "eyebrow": "Verfügbarkeit & Buchung",
+    "h2": "Wann ist das Haus frei?",
+    "sub": "Sieh sofort, welche Termine noch frei sind. Mindestens 3 Nächte.",
+    "kalenderTitel": "Belegungskalender Casa Perto do Mar",
+    "boekTitel": "Direkt bei uns buchen",
+    "boekSub": "Wähle deine Daten, gib deine Angaben ein und bezahle sicher über unser Buchungssystem.",
+    "boekLaden": "Das Buchungsmodul wird geladen …",
+    "boekKnop": "Buchungsmodul öffnen",
+    "boekFout": "Lädt das Buchungsmodul nicht? Schreib uns an",
+    "notitie": "deine Daten frei? schnell buchen!",
+    "prijzenTitel": "Preise",
+    "prijsKolom": "Preis pro Nacht",
+    "periodeKolom": "Zeitraum",
+    "prijzenNoot": "Mindestens {nachten} Nächte · Endreinigung inklusive · Kurtaxe ab {belasting} pro Person und Nacht.",
+    "prijzenMail": "Bei Fragen, für eine Option oder besondere Wünsche schreib uns jederzeit eine E-Mail an"
+  },
+  "boekblok": {
+    "eyebrow": "Direkt bei uns buchen",
+    "min": "mindestens {nachten} Nächte · Endreinigung inklusive",
+    "knop": "Verfügbarkeit prüfen & buchen",
+    "optie": "Möchtest du die Termine reservieren, weil du noch etwas klären willst? Schreib uns an",
+    "notitie": "bis bald in Olhão!",
+    "instagram": "Folge uns auf Instagram"
+  },
+  "balk": {
+    "vanaf": "ab",
+    "perNacht": "/ Nacht",
+    "min": "mindestens {nachten} Nächte",
+    "knop": "Prüfen & buchen"
+  },
+  "intro": {
+    "eyebrow": "Das Haus",
+    "h2": "Wohnen zwischen den Einheimischen",
+    "alineas": [
+      "Die Casa Perto do Mar ist ein altes Fischerhaus in der historischen Altstadt von Olhão. Wir, Marcel und Dorine, haben es vor einigen Jahren gekauft und komplett zu einem modernen Stadthaus renoviert, mit all seinen authentischen Details.",
+      "Hier wohnst du zwischen den Einheimischen, nicht zwischen den Touristen. Die Uferpromenade mit ihren Restaurants erreichst du in 3 Minuten zu Fuß, die Fähre zu den Inseln der Ria Formosa in 5 Minuten.",
+      "Auf die Terrasse im ersten Stock scheint morgens die Sonne. Eine Treppe höher warten der Whirlpool und die Lounge-Ecke, mit Blick über die Dächer von Olhão."
+    ],
+    "voordeur": "unsere Haustür",
+    "buurt": "die Nachbarschaft",
+    "groet": "liebe Grüße, Marcel & Dorine"
+  },
+  "ligging": {
+    "eyebrow": "Lage",
+    "h2": "Mitten in der Altstadt von Olhão",
+    "alineas": [
+      "Olhão gilt als Hauptstadt der Ria Formosa: der perfekte Ausgangspunkt, um den Naturpark und seine Inseln mit weißen Sandstränden zu entdecken, ganz ohne den Massentourismus, für den die Algarve bekannt ist.",
+      "Am Wasser liegen die Markthallen mit fangfrischem Fisch und Meeresfrüchten direkt aus dem Hafen sowie Obst und Gemüse aus der Region. Rundherum gibt es Terrassen mit Blick auf die Boote, oft mit Jazz aus dem Café im Hintergrund.",
+      "Parken kannst du meist in den Straßen rund ums Haus, ein Auto brauchst du hier aber eigentlich nicht."
+    ],
+    "afstanden": [
+      {
+        "tijd": "2 Min.",
+        "tekst": "zu Fuß zum Supermarkt"
+      },
+      {
+        "tijd": "3 Min.",
+        "tekst": "zu Fuß zur Promenade mit Restaurants"
+      },
+      {
+        "tijd": "5 Min.",
+        "tekst": "zu Fuß zur Fähre in die Ria Formosa"
+      },
+      {
+        "tijd": "15–20 Min.",
+        "tekst": "mit dem Auto vom Flughafen Faro"
+      }
+    ],
+    "kaartKnop": "Karte anzeigen",
+    "kaartNoot": "Die Karte stammt von Google Maps. Google kann dabei Cookies setzen.",
+    "kaartTitel": "Karte: Casa Perto do Mar in Olhão",
+    "openMaps": "In Google Maps öffnen"
+  },
+  "workation": {
+    "eyebrow": "Workation & längere Aufenthalte",
+    "h2": "Arbeiten in der Sonne",
+    "tekst": "Du suchst einen gemütlichen Ort für eine Workation, Remote-Arbeit oder einen längeren Aufenthalt in der Wintersonne? Dafür ist die Casa Perto do Mar perfekt. Schreib uns einfach, dann besprechen wir die Möglichkeiten.",
+    "knop": "Schreib uns zu den Möglichkeiten",
+    "mailOnderwerp": "Workation oder längerer Aufenthalt"
+  },
+  "fotoshoot": {
+    "eyebrow": "Fotoshootings",
+    "h2": "Shooten im Haus",
+    "tekst": "Das Haus kann auch für Fotoshootings gemietet werden. Schreib uns, dann besprechen wir die Möglichkeiten.",
+    "knop": "Schreib uns",
+    "mailOnderwerp": "Fotoshooting in der Casa Perto do Mar"
+  },
+  "reviews": {
+    "eyebrow": "Bewertungen",
+    "h2": "Was unsere Gäste sagen",
+    "via": "über"
+  },
+  "film": {
+    "eyebrow": "Film",
+    "h2": "Ein Blick ins Haus",
+    "speel": "Film der Casa Perto do Mar abspielen",
+    "notitie": "von der Haustür bis zur Dachterrasse",
+    "fallback": "Dein Browser kann diesen Film nicht abspielen."
+  },
+  "contact": {
+    "eyebrow": "Kontakt",
+    "h2": "Fragen oder eine Option?",
+    "intro": "Schreib uns eine Nachricht, wir melden uns so schnell wie möglich.",
+    "naam": "Name",
+    "email": "E-Mail-Adresse",
+    "telefoon": "Telefonnummer",
+    "aankomst": "Gewünschtes Anreisedatum",
+    "vertrek": "Gewünschtes Abreisedatum",
+    "personen": "Anzahl Personen",
+    "personenKies": "Wählen",
+    "bericht": "Nachricht",
+    "optioneel": "optional",
+    "verplicht": "Pflichtfeld",
+    "versturen": "Nachricht senden",
+    "bot": "Bitte nicht ausfüllen, wenn du ein Mensch bist:",
+    "gegevens": "Lieber direkt Kontakt aufnehmen?",
+    "nieuwsbriefTitel": "Newsletter",
+    "nieuwsbriefTekst": "Bleib auf dem Laufenden über die Casa Perto do Mar und abonniere unseren Newsletter.",
+    "nieuwsbriefEmail": "Deine E-Mail-Adresse",
+    "nieuwsbriefKnop": "Anmelden",
+    "nieuwsbriefNoot": "Du kannst dich jederzeit wieder abmelden.",
+    "instaTitel": "Folge uns auf Instagram",
+    "instaTekst": "Erlebe das Leben in Olhão und im Haus mit."
+  },
+  "partners": {
+    "eyebrow": "Du findest uns auch auf"
+  },
+  "footer": {
+    "tagline": "A fisherman’s house among locals",
+    "al": "AL-Registrierungsnummer",
+    "privacy": "Datenschutzerklärung",
+    "voorwaarden": "Allgemeine Geschäftsbedingungen",
+    "cookies": "Cookie-Einstellungen",
+    "contact": "Kontakt"
+  },
+  "cookies": {
+    "titel": "Cookies",
+    "tekst": "Wir nutzen Google Analytics, um zu sehen, wie die Seite genutzt wird, aber nur, wenn du einverstanden bist. Der Belegungskalender und das Buchungsmodul stammen von Smoobu; sie sind zum Buchen nötig. Google Maps wird erst geladen, wenn du auf ‚Karte anzeigen‘ klickst.",
+    "accepteren": "Akzeptieren",
+    "weigeren": "Ablehnen",
+    "meer": "Datenschutzerklärung lesen"
+  },
+  "bedankt": {
+    "metaTitle": "Danke | Casa Perto do Mar",
+    "h1": "Danke!",
+    "tekst": "Schön, dass du dich bei uns gemeldet hast! Wir melden uns so schnell wie möglich bei dir.",
+    "groet": "Marcel & Dorine",
+    "terug": "Zurück zur Casa Perto do Mar"
+  },
+  "juridisch": {
+    "privacyTitle": "Datenschutzerklärung | Casa Perto do Mar",
+    "voorwaardenTitle": "Allgemeine Geschäftsbedingungen | Casa Perto do Mar",
+    "terug": "Zurück zur Startseite",
+    "vertaalNoot": "Dies ist eine Übersetzung der niederländischen Fassung. Bei Abweichungen ist die niederländische Fassung maßgeblich."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "_uitleg": "Veelgestelde vragen (NL): elke vraag wordt een H3 met het antwoord eronder en komt ook in de FAQPage-structured data.",
+  "eyebrow": "Veelgestelde vragen",
+  "h2": "Goed dat je het vraagt",
+  "vragen": [
+    { "vraag": "Hoe kom ik van het vliegveld naar het huis?", "antwoord": "Je kunt een taxi of een Uber nemen. Je bent ongeveer 15–20 minuten onderweg en het kost ongeveer € 15–30." },
+    { "vraag": "Kan ik parkeren in de straat?", "antwoord": "Je kunt gratis parkeren in de straat, maar er is niet altijd plek. Een straat verderop is een parkeergarage waar je betaalbaar kunt parkeren." },
+    { "vraag": "Is het huis geschikt voor kinderen?", "antwoord": "Ja, maar door de steile trappen niet voor kinderen onder de 4 jaar." },
+    { "vraag": "Is het huis geschikt voor mensen die minder goed ter been zijn?", "antwoord": "Helaas niet, door de trappen." },
+    { "vraag": "Kan ik er werken?", "antwoord": "Ja. Er is overal in huis goede wifi, dus het is een prima werkplek. Aan de boulevard zitten ook genoeg leuke koffietentjes waar je kunt werken." },
+    { "vraag": "Kan ik een optie nemen?", "antwoord": "Zeker! Stuur even een mailtje naar casapertodomar@gmail.com." }
+  ]
+}

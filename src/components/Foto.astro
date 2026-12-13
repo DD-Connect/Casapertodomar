@@ -1,0 +1,38 @@
+---
+// Toont een foto uit src/assets/fotos als <picture> met AVIF en WebP in meerdere formaten; alt-tekst komt uit fotos.json.
+import { Picture } from 'astro:assets';
+import fotos from '../content/fotos.json';
+import type { Lang } from '../i18n';
+
+interface Props {
+  naam: string;
+  lang: Lang;
+  sizes: string;
+  widths?: number[];
+  eerste?: boolean;
+  alt?: string;
+  class?: string;
+}
+const { naam, lang, sizes, widths = [400, 800, 1200, 1600], eerste = false, alt, class: cls } = Astro.props;
+const bestanden = import.meta.glob<{ default: ImageMetadata }>('../assets/fotos/*.jpg', { eager: true });
+const bron = bestanden[`../assets/fotos/${naam}.jpg`];
+if (!bron) throw new Error(`Foto niet gevonden: src/assets/fotos/${naam}.jpg`);
+const altTekst = alt ?? ((fotos.alt as Record<string, Record<string, string>>)[naam]?.[lang] ?? '');
+const breedtes = widths.filter((w) => w <= bron.default.width);
+const maxB = breedtes.length ? Math.max(...breedtes) : bron.default.width;
+const maxH = Math.round(maxB * bron.default.height / bron.default.width);
+---
+<Picture
+  src={bron.default}
+  alt={altTekst}
+  formats={import.meta.env.PUBLIC_TESTVERSIE ? ['webp'] : ['avif', 'webp']}
+  widths={breedtes.length ? breedtes : [bron.default.width]}
+  sizes={sizes}
+  loading={eerste ? 'eager' : 'lazy'}
+  fetchpriority={eerste ? 'high' : 'auto'}
+  decoding={eerste ? 'sync' : 'async'}
+  quality={72}
+  width={maxB}
+  height={maxH}
+  class={cls}
+/>

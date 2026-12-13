@@ -1,0 +1,367 @@
+---
+// De landingspagina zelf, voor elke taal: galerij, kernfeiten, beschikbaarheid & boeken, prijzen, het huis, voorzieningen,
+// ligging, workation, goed om te weten, reviews, film, FAQ, contact en partners. Alle teksten komen uit src/content/.
+import Layout from '../layouts/Layout.astro';
+import Foto from './Foto.astro';
+import Schema from './Schema.astro';
+import fotos from '../content/fotos.json';
+import reviewsData from '../content/reviews/reviews.json';
+import bpLogo from '../assets/logos/logo-bijzonder-plekje.svg';
+import ssLogo from '../assets/logos/logo-spots-and-spaces.png';
+import { Image } from 'astro:assets';
+import {
+  t, voorzieningen, goedOmTeWeten, faq, prijzen, euro, vul, ROUTES,
+  EMAIL, INSTAGRAM, ADRES, MAPS_LINK, MAPS_EMBED, type Lang,
+} from '../i18n';
+import { FEIT_ICONEN, VOORZ_ICONEN, IG } from '../icons';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tx = t(lang);
+const vz = voorzieningen(lang);
+const gw = goedOmTeWeten(lang);
+const fq = faq(lang);
+const r = ROUTES[lang];
+const vanaf = euro(lang, prijzen.vanaf);
+const half = Math.ceil(prijzen.periodes.length / 2);
+const rijen = prijzen.periodes.map((p) => ({ prijs: p.prijs, label: (p as unknown as Record<string, string>)[lang] }));
+const kolommen = [rijen.slice(0, half), rijen.slice(half)];
+const SMOOBU_KAL = `https://login.smoobu.com/${lang}/cockpit/widget/show-calendar-iframe/2369838/11592546bf8f5476ca45b1868d7fe587bbe2ca052c4c85ba1d419739a09e1393`;
+const SMOOBU_BOEK = `https://login.smoobu.com/${lang}/booking-tool/iframe/1022388`;
+const mailWorkation = `mailto:${EMAIL}?subject=${encodeURIComponent(tx.workation.mailOnderwerp)}`;
+const mailFotoshoot = `mailto:${EMAIL}?subject=${encodeURIComponent(tx.fotoshoot.mailOnderwerp)}`;
+---
+<Layout lang={lang} soort="home" title={tx.meta.title} description={tx.meta.description} opHome balk>
+  <Schema slot="head" lang={lang} />
+
+  <main id="inhoud" class="wrap">
+    <span id="top"></span>
+
+    <!-- Galerij -->
+    <div class="gal-wrap">
+      <div class="gal" aria-label={tx.galerij.label} role="region" tabindex="0" data-gal>
+        {fotos.galerij.map((naam, i) => (
+          <figure>
+            <Foto naam={naam} lang={lang} eerste={i === 0}
+              sizes={i === 0 ? '(min-width: 900px) 600px, 88vw' : '(min-width: 900px) 300px, 88vw'}
+              widths={i === 0 ? [480, 720, 960, 1200, 1600] : [400, 600, 900]} />
+          </figure>
+        ))}
+      </div>
+      <p class="note-photo hw" aria-hidden="true">{tx.galerij.notitie}<svg class="draw"><use href="#pijl" /></svg></p>
+      <button class="btn gal-all" type="button" data-alle-open>{tx.galerij.alleFotos}</button>
+    </div>
+    <div class="dots" aria-hidden="true">{fotos.galerij.map((_, i) => <i class={i === 0 ? 'on' : undefined}></i>)}</div>
+
+    <div class="main">
+      <div>
+        <!-- Naam en kernfeiten -->
+        <section class="kern shade" aria-labelledby="h1">
+          <p class="eyebrow">{tx.kern.eyebrow}</p>
+          <h1 id="h1">{tx.kern.h1}</h1>
+          <p class="lead">{tx.kern.lead}</p>
+          <ul class="facts">
+            {tx.kern.feiten.map((f, i) => <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" set:html={FEIT_ICONEN[i] ?? ''} />{f}</li>)}
+          </ul>
+          <p class="from">{tx.kern.vanaf} <span class="num"><b>{vanaf}</b><svg class="draw" aria-hidden="true"><use href="#streep" /></svg></span> {tx.kern.perNacht} <span class="hw">{tx.kern.notitie}</span></p>
+        </section>
+
+        <!-- Beschikbaarheid & boeken -->
+        <section class="cal" id="boeken" aria-labelledby="cal-h">
+          <p class="eyebrow">{tx.boeken.eyebrow}</p>
+          <h2 id="cal-h">{tx.boeken.h2}</h2>
+          <p class="sub">{tx.boeken.sub}</p>
+          <div class="cal-frame">
+            <iframe class="cal-s" title={tx.boeken.kalenderTitel} loading="lazy" src={SMOOBU_KAL}></iframe>
+            <iframe class="cal-b" title={tx.boeken.kalenderTitel} loading="lazy" src={SMOOBU_KAL}></iframe>
+          </div>
+
+          <div class="acts"><span class="hw" aria-hidden="true">{tx.boeken.notitie}</span></div>
+
+          <div class="engine" id="boekingsmodule">
+            <h3>{tx.boeken.boekTitel}</h3>
+            <p class="sub">{tx.boeken.boekSub}</p>
+            <div class="engine-box" data-engine data-url={SMOOBU_BOEK}>
+              <div id="apartmentIframeAll">
+                <div class="engine-ph">
+                  <span>{tx.boeken.boekLaden}</span>
+                  <button class="btn" type="button" data-engine-laad data-track="boek_klik" data-plek="module">{tx.boeken.boekKnop}</button>
+                </div>
+              </div>
+            </div>
+            <p class="engine-fout">{tx.boeken.boekFout} <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+          </div>
+
+          <details class="all prijzen" id="prijzen">
+            <summary>{tx.boeken.prijzenTitel} {prijzen.jaar} <span class="sumx">{tx.kern.vanaf} {vanaf} {tx.kern.perNacht}</span></summary>
+            <div class="pbody">
+              <div class="ptab-wrap">
+                {kolommen.map((rijen) => (
+                  <table class="ptab">
+                    <thead class="sr-only"><tr><th scope="col">{tx.boeken.periodeKolom}</th><th scope="col">{tx.boeken.prijsKolom}</th></tr></thead>
+                    <tbody>
+                      {rijen.map((p) => <tr><th scope="row">{p.label}</th><td>{euro(lang, p.prijs)}</td></tr>)}
+                    </tbody>
+                  </table>
+                ))}
+              </div>
+              <p class="pnote">{vul(lang, tx.boeken.prijzenNoot)}</p>
+              <p class="pmail">{tx.boeken.prijzenMail} <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+            </div>
+          </details>
+        </section>
+
+        <svg class="wave" aria-hidden="true"><use href="#golf" /></svg>
+
+        <!-- Het huis -->
+        <section class="intro shade" id="het-huis" aria-labelledby="huis-h">
+          <svg class="draw huisje" aria-hidden="true"><use href="#huisje" /></svg>
+          <p class="eyebrow">{tx.intro.eyebrow}</p>
+          <h2 id="huis-h">{tx.intro.h2}</h2>
+          <p>{tx.intro.alineas[0]}</p>
+          <p>{tx.intro.alineas[1]}</p>
+          <svg class="draw boot" aria-hidden="true"><use href="#boot" /></svg>
+          <p>{tx.intro.alineas[2]}</p>
+          <div class="duo">
+            <figure><Foto naam="voordeur" lang={lang} sizes="(min-width: 900px) 380px, 45vw" widths={[300, 500, 760]} /><figcaption>{tx.intro.voordeur}</figcaption></figure>
+            <figure><Foto naam="olhao-straatje" lang={lang} sizes="(min-width: 900px) 380px, 45vw" widths={[300, 500, 760]} /><figcaption>{tx.intro.buurt}</figcaption></figure>
+          </div>
+          <p class="groet">{tx.intro.groet} <svg class="draw" aria-hidden="true"><use href="#hartje" /></svg></p>
+        </section>
+
+        <!-- Voorzieningen -->
+        <section id="voorzieningen" aria-labelledby="vz-h">
+          <p class="eyebrow">{vz.eyebrow}</p>
+          <h2 id="vz-h">{vz.h2}</h2>
+          <ul class="hl">
+            {vz.highlights.map((h) => <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" set:html={VOORZ_ICONEN[h.icoon] ?? ''} />{h.tekst}</li>)}
+          </ul>
+          <details class="all">
+            <summary>{vz.alleLabel}</summary>
+            <ul>{vz.alle.map((a) => <li>{a}</li>)}</ul>
+          </details>
+          <div class="verder">
+            <h3>{vz.verderTitel}</h3>
+            <ul>{vz.verder.map((a) => <li>{a}</li>)}</ul>
+            <svg class="fish draw" viewBox="0 0 120 80" aria-hidden="true"><use href="#vis" /></svg>
+          </div>
+        </section>
+
+        <svg class="wave" aria-hidden="true"><use href="#golf" /></svg>
+
+        <!-- Ligging -->
+        <section class="ligging" id="ligging" aria-labelledby="lig-h">
+          <p class="eyebrow">{tx.ligging.eyebrow}</p>
+          <h2 id="lig-h">{tx.ligging.h2}</h2>
+          {tx.ligging.alineas.map((a) => <p>{a}</p>)}
+          <ul class="afstanden">
+            {tx.ligging.afstanden.map((a) => <li><b>{a.tijd}</b><span>{a.tekst}</span></li>)}
+          </ul>
+          <div class="map" id="kaart" data-embed={MAPS_EMBED} data-titel={tx.ligging.kaartTitel}>
+            <div class="map-ph">
+              <svg class="bg draw" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <path d="M0 150 C 60 140, 120 165, 180 150 S 300 135, 400 155" /><path d="M0 162 C 60 152, 120 177, 180 162 S 300 147, 400 167" opacity=".6" />
+                <path d="M40 200 C 90 188, 140 196, 190 204 M230 196 C 280 186, 330 190, 380 200" />
+                <path d="M60 20 L110 130 M150 10 L170 140 M240 15 L210 135 M300 30 L260 140 M20 70 L360 95 M10 110 L380 120" />
+              </svg>
+              <div class="inner">
+                <svg class="draw pin" viewBox="0 0 34 40" aria-hidden="true"><path d="M17 38 C 9 27, 4 20, 4 14 A 13 13 0 0 1 30 14 C 30 20, 25 27, 17 38Z" /><circle cx="17" cy="14" r="4.5" /></svg>
+                <p class="addr"><strong>Casa Perto do Mar</strong><br />{ADRES.straat}, {ADRES.postcode} {ADRES.plaats}</p>
+                <button class="btn" type="button" data-kaart-laad>{tx.ligging.kaartKnop}</button>
+                <small>{tx.ligging.kaartNoot}</small>
+              </div>
+            </div>
+          </div>
+          <div class="map-links">
+            <a class="btn btn--ghost" href={MAPS_LINK} target="_blank" rel="noopener" data-track="maps_klik">{tx.ligging.openMaps}</a>
+          </div>
+        </section>
+
+        <svg class="wave" aria-hidden="true"><use href="#golf" /></svg>
+
+        <!-- Workation en fotoshoots -->
+        <div class="wk-duo">
+          <section class="workation" id="workation" aria-labelledby="wk-h">
+            <svg class="draw laptop" aria-hidden="true"><use href="#laptop" /></svg>
+            <p class="eyebrow">{tx.workation.eyebrow}</p>
+            <h2 id="wk-h">{tx.workation.h2}</h2>
+            <p>{tx.workation.tekst}</p>
+            <a class="btn" href={mailWorkation} data-track="email_klik" data-plek="workation">{tx.workation.knop}</a>
+          </section>
+          <section class="fotoshoot" id="fotoshoot" aria-labelledby="fs-h">
+            <Foto naam="gang-gewelf" lang={lang} class="fs-foto" sizes="(min-width: 1000px) 260px, 90vw" widths={[300, 520, 800]} />
+          <svg class="draw camera" aria-hidden="true"><use href="#camera" /></svg>
+            <p class="eyebrow">{tx.fotoshoot.eyebrow}</p>
+            <h3 id="fs-h">{tx.fotoshoot.h2}</h3>
+            <p>{tx.fotoshoot.tekst}</p>
+            <a class="btn btn--ghost" href={mailFotoshoot} data-track="email_klik" data-plek="fotoshoot">{tx.fotoshoot.knop}</a>
+          </section>
+        </div>
+
+        <svg class="wave" aria-hidden="true"><use href="#golf" /></svg>
+
+        <!-- Goed om te weten -->
+        <section id="goed-om-te-weten" aria-labelledby="gw-h">
+          <p class="eyebrow">{gw.eyebrow}</p>
+          <h2 id="gw-h">{gw.h2}</h2>
+          <div class="weten">
+            {gw.groepen.map((g) => (
+              <div><h3>{g.titel}</h3><ul>{g.punten.map((p) => <li>{p}</li>)}</ul></div>
+            ))}
+          </div>
+        </section>
+
+        <svg class="wave" aria-hidden="true"><use href="#golf" /></svg>
+
+        <!-- Reviews -->
+        <section id="reviews" aria-labelledby="rev-h">
+          <p class="eyebrow">{tx.reviews.eyebrow}</p>
+          <h2 id="rev-h">{tx.reviews.h2}</h2>
+          <div class="reviews">
+            {reviewsData.reviews.map((rv) => (
+              <figure class="review" lang={rv.taal}>
+                <blockquote><p>{rv.tekst}</p></blockquote>
+                <figcaption><span class="naam">{rv.naam}</span><span class="bron" lang={lang}>{tx.reviews.via} {rv.link ? <a href={rv.link} rel="noopener" target="_blank">{rv.bron}</a> : rv.bron}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <!-- Film -->
+        <section class="film" id="film" aria-labelledby="film-h">
+          <p class="eyebrow">{tx.film.eyebrow}</p>
+          <h2 id="film-h">{tx.film.h2}</h2>
+          <div class="film-box" id="filmbox" data-fallback={tx.film.fallback}>
+            <button class="film-play" type="button" data-film aria-label={`${tx.film.speel} (2:23)`}>
+              <Foto naam="film-poster" lang={lang} alt="" sizes="(min-width: 900px) 760px, 100vw" widths={[480, 760, 1280]} />
+              <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
+              <span class="film-dur">2:23</span>
+            </button>
+          </div>
+          <p class="hw film-note" aria-hidden="true">{tx.film.notitie}</p>
+        </section>
+
+        <svg class="wave" aria-hidden="true"><use href="#golf" /></svg>
+
+        <!-- FAQ -->
+        <section class="faq" id="faq" aria-labelledby="faq-h">
+          <p class="eyebrow">{fq.eyebrow}</p>
+          <h2 id="faq-h">{fq.h2}</h2>
+          <div class="faq-list">
+            {fq.vragen.map((v) => (
+              <details class="faq-item"><summary><h3>{v.vraag}</h3></summary><p set:html={v.antwoord.replace(EMAIL, `<a href="mailto:${EMAIL}">${EMAIL}</a>`)} /></details>
+            ))}
+          </div>
+        </section>
+
+        <!-- Partners -->
+        <section class="partners" aria-labelledby="partners-h">
+          <p class="eyebrow" id="partners-h">{tx.partners.eyebrow}</p>
+          <ul>
+            <li><Image src={bpLogo} alt="Bijzonder Plekje" height={44} width={Math.round(44 * bpLogo.width / bpLogo.height)} /></li>
+            <li><Image src={ssLogo} alt="Spots & Spaces" height={44} densities={[1, 2]} /></li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- Boekblok (desktop, schuift mee) -->
+      <aside class="book" aria-label={tx.boekblok.eyebrow}>
+        <p class="eyebrow">{tx.boekblok.eyebrow}</p>
+        <p class="price">{tx.kern.vanaf} <b>{vanaf}</b> {tx.kern.perNacht}</p>
+        <p class="min">{vul(lang, tx.boekblok.min)}</p>
+        <a class="btn" href="#boeken" data-track="boek_klik" data-plek="boekblok" data-engine-laad>{tx.boekblok.knop}</a>
+        <p class="opt">{tx.boekblok.optie} <a href={`mailto:${EMAIL}`} data-plek="boekblok">{EMAIL}</a>.</p>
+        <p class="tot hw" aria-hidden="true"><svg class="draw"><use href="#vijg" /></svg>{tx.boekblok.notitie}</p>
+        <a class="ig" href={INSTAGRAM} target="_blank" rel="noopener" data-plek="boekblok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" set:html={IG} />{tx.boekblok.instagram}</a>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Mobiele boekbalk -->
+  <div class="bar">
+    <p class="p" style="margin:0">{tx.balk.vanaf}<b>{vanaf}</b>{tx.balk.perNacht}<br />{vul(lang, tx.balk.min)}</p>
+    <a class="btn" href="#boeken" data-track="boek_klik" data-plek="mobiele-balk" data-engine-laad>{tx.balk.knop}</a>
+  </div>
+
+  <!-- Alle foto's -->
+  <dialog class="alle" id="alle" aria-labelledby="alle-h">
+    <div class="dlg-hd"><span class="eyebrow" id="alle-h">{tx.galerij.dialoogTitel}</span><button class="x" type="button" aria-label={tx.galerij.sluiten} data-alle-sluit>×</button></div>
+    <div class="dlg-grid">
+      {fotos.alle.map((naam) => <Foto naam={naam} lang={lang} sizes="(min-width: 700px) 540px, 100vw" widths={[400, 700, 1100]} />)}
+    </div>
+  </dialog>
+</Layout>
+
+<script>
+  // Galerij: bolletjes volgen het vegen op mobiel; dialoog met alle foto's.
+  const gal = document.querySelector('[data-gal]') as HTMLElement | null;
+  const dots = document.querySelectorAll('.dots i');
+  if (gal && dots.length) {
+    gal.addEventListener('scroll', () => {
+      const breedte = (gal.firstElementChild as HTMLElement).offsetWidth + 8;
+      const i = Math.round(gal.scrollLeft / breedte);
+      dots.forEach((d, n) => d.classList.toggle('on', n === i));
+    }, { passive: true });
+  }
+  const dlg = document.getElementById('alle') as HTMLDialogElement;
+  document.querySelector('[data-alle-open]')?.addEventListener('click', () => dlg.showModal());
+  document.querySelector('[data-alle-sluit]')?.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+  // Smoobu-boekingsmodule: laadt pas als het blok in beeld komt of na een klik op een boekknop.
+  const box = document.querySelector('[data-engine]') as HTMLElement;
+  let engineGeladen = false;
+  function laadEngine() {
+    if (engineGeladen || !box) return;
+    engineGeladen = true;
+    const url = box.dataset.url!;
+    const doel = document.getElementById('apartmentIframeAll')!;
+    const s = document.createElement('script');
+    s.src = 'https://login.smoobu.com/js/Settings/BookingToolIframe.js';
+    s.onload = () => {
+      doel.innerHTML = '';
+      // @ts-ignore – globaal object van Smoobu
+      window.BookingToolIframe.initialize({ url, baseUrl: 'https://login.smoobu.com', target: '#apartmentIframeAll' });
+    };
+    s.onerror = () => { engineGeladen = false; };
+    document.body.appendChild(s);
+  }
+  document.querySelectorAll('[data-engine-laad]').forEach((el) => el.addEventListener('click', () => laadEngine()));
+  if (box && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((items) => {
+      if (items.some((i) => i.isIntersecting)) { laadEngine(); io.disconnect(); }
+    }, { rootMargin: '400px 0px' });
+    io.observe(box);
+  }
+
+  // Google Maps pas na een klik.
+  document.querySelector('[data-kaart-laad]')?.addEventListener('click', () => {
+    const m = document.getElementById('kaart') as HTMLElement;
+    const f = document.createElement('iframe');
+    f.title = m.dataset.titel || 'Google Maps';
+    f.loading = 'lazy';
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    f.src = m.dataset.embed!;
+    m.innerHTML = '';
+    m.appendChild(f);
+    // @ts-ignore
+    window.meet?.('kaart_geladen');
+  });
+
+  // Film pas na een klik.
+  document.querySelector('[data-film]')?.addEventListener('click', () => {
+    const b = document.getElementById('filmbox') as HTMLElement;
+    const v = document.createElement('video');
+    v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
+    const img = b.querySelector('img');
+    if (img) v.poster = img.currentSrc || img.src;
+    const src = document.createElement('source');
+    src.src = '/video/casa-perto-do-mar.mp4'; src.type = 'video/mp4';
+    v.appendChild(src);
+    v.append(b.dataset.fallback || '');
+    b.innerHTML = '';
+    b.appendChild(v);
+    // @ts-ignore
+    window.meet?.('film_afgespeeld');
+  });
+</script>

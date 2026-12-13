@@ -1,0 +1,66 @@
+---
+// Kopbalk met logo, taalkeuze (met vlaggetjes), boekknop en het uitklapmenu met ankerlinks.
+import { t, ROUTES, LANGS, type Lang } from '../i18n';
+import { VLAG } from '../icons';
+
+interface Props { lang: Lang; talen: { lang: Lang; href: string }[]; opHome?: boolean }
+const { lang, talen, opHome = true } = Astro.props;
+const tx = t(lang);
+const home = ROUTES[lang].home;
+const pre = opHome ? '' : home;
+---
+<header class="site-hd">
+  <div class="wrap hd">
+    <a class="logo-h" href={opHome ? '#top' : home} aria-label="Casa Perto do Mar – home">
+      <svg class="golven" viewBox="0 0 240 150" aria-hidden="true"><use href="#golf" y="0" height="34" width="240" color="#776937" /><use href="#golf" y="56" height="34" width="240" color="#403204" /><use href="#golf" y="112" height="34" width="240" color="#776937" /></svg>
+      <span>Casa Perto do Mar</span>
+      <svg class="logo-vis draw" viewBox="0 0 120 80" aria-hidden="true"><use href="#vis" /></svg>
+    </a>
+    <div class="hd-r">
+      <nav class="lang" aria-label={tx.nav.langLabel}>
+        {talen.map((a) => (
+          <a href={a.href} lang={a.lang} hreflang={a.lang} class={a.lang === lang ? undefined : 'opt'} aria-current={a.lang === lang ? 'true' : undefined}>
+            <span class="flag" set:html={VLAG[a.lang]} />{a.lang.toUpperCase()}
+          </a>
+        ))}
+      </nav>
+      <a class="btn" href={`${pre}#boeken`} data-track="boek_klik" data-plek="header">{tx.nav.book}</a>
+      <button class="burger" type="button" aria-label={tx.nav.menuOpen} aria-expanded="false" aria-controls="menu" data-menu-open>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h12" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="wrap">
+    <div class="menu-hd">
+      <span class="eyebrow">Casa Perto do Mar</span>
+      <button class="x" type="button" aria-label={tx.nav.menuClose} data-menu-close>×</button>
+    </div>
+    <nav aria-label="Menu">
+      <ul>
+        {tx.nav.items.map((i) => <li><a href={`${pre}${i.href}`} data-menu-link>{i.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="lang-m">
+      {talen.map((a) => (
+        <a href={a.href} lang={a.lang} hreflang={a.lang} aria-current={a.lang === lang ? 'true' : undefined}><span class="flag" set:html={VLAG[a.lang]} />{a.lang.toUpperCase()}</a>
+      ))}
+    </div>
+    <a class="btn" href={`${pre}#boeken`} data-menu-link data-track="boek_klik" data-plek="menu">{tx.nav.book}</a>
+  </div>
+</div>
+
+<script>
+  const menu = document.getElementById('menu') as HTMLElement;
+  const open = document.querySelector('[data-menu-open]') as HTMLButtonElement;
+  const sluit = () => { menu.hidden = true; menu.classList.remove('open'); document.body.classList.remove('menu-open'); open.setAttribute('aria-expanded', 'false'); open.focus(); };
+  open.addEventListener('click', () => {
+    menu.hidden = false; menu.classList.add('open'); document.body.classList.add('menu-open'); open.setAttribute('aria-expanded', 'true');
+    (menu.querySelector('[data-menu-close]') as HTMLButtonElement).focus();
+  });
+  menu.querySelector('[data-menu-close]')!.addEventListener('click', sluit);
+  menu.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', () => { menu.hidden = true; menu.classList.remove('open'); document.body.classList.remove('menu-open'); open.setAttribute('aria-expanded', 'false'); }));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) sluit(); });
+</script>

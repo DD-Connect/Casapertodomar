@@ -1,0 +1,18 @@
+{
+  "_uitleg": "Prijzen per nacht voor alle talen (één plek): pas hier bedragen en periodes aan; de labels per taal staan bij elke periode.",
+  "jaar": 2027,
+  "vanaf": 150,
+  "minimaalNachten": 3,
+  "toeristenbelasting": { "nl": "€ 1,50", "en": "€1.50", "de": "1,50 €" },
+  "periodes": [
+    { "prijs": 150, "nl": "04 jan – 31 mrt",   "en": "4 Jan – 31 Mar",   "de": "04. Jan. – 31. März" },
+    { "prijs": 165, "nl": "01 apr – 30 apr",   "en": "1 Apr – 30 Apr",   "de": "01. Apr. – 30. Apr." },
+    { "prijs": 175, "nl": "01 mei – 14 juni",  "en": "1 May – 14 Jun",   "de": "01. Mai – 14. Juni" },
+    { "prijs": 210, "nl": "15 juni – 30 juni", "en": "15 Jun – 30 Jun",  "de": "15. Juni – 30. Juni" },
+    { "prijs": 265, "nl": "01 juli – 15 sep",  "en": "1 Jul – 15 Sep",   "de": "01. Juli – 15. Sep." },
+    { "prijs": 210, "nl": "16 sep – 30 sep",   "en": "16 Sep – 30 Sep",  "de": "16. Sep. – 30. Sep." },
+    { "prijs": 165, "nl": "01 okt – 31 okt",   "en": "1 Oct – 31 Oct",   "de": "01. Okt. – 31. Okt." },
+    { "prijs": 150, "nl": "01 nov – 18 dec",   "en": "1 Nov – 18 Dec",   "de": "01. Nov. – 18. Dez." },
+    { "prijs": 195, "nl": "19 dec – 03 jan",   "en": "19 Dec – 3 Jan",   "de": "19. Dez. – 03. Jan." }
+  ]
+}

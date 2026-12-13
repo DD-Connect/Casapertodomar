@@ -1,0 +1,13 @@
+{
+  "_uitleg": "Häufige Fragen (DE): jede Frage wird eine H3 mit der Antwort darunter und erscheint auch in den FAQPage-Strukturdaten.",
+  "eyebrow": "Häufige Fragen",
+  "h2": "Gut, dass du fragst",
+  "vragen": [
+    { "vraag": "Wie komme ich vom Flughafen zum Haus?", "antwoord": "Du kannst ein Taxi oder ein Uber nehmen. Die Fahrt dauert etwa 15–20 Minuten und kostet etwa 15–30 €." },
+    { "vraag": "Kann ich in der Straße parken?", "antwoord": "Du kannst kostenlos in der Straße parken, aber nicht immer ist ein Platz frei. Eine Straße weiter gibt es ein Parkhaus, in dem du günstig parken kannst." },
+    { "vraag": "Ist das Haus für Kinder geeignet?", "antwoord": "Ja, wegen der steilen Treppen aber nicht für Kinder unter 4 Jahren." },
+    { "vraag": "Ist das Haus für Menschen geeignet, die nicht gut zu Fuß sind?", "antwoord": "Leider nicht, wegen der Treppen." },
+    { "vraag": "Kann ich dort arbeiten?", "antwoord": "Ja. Im ganzen Haus gibt es gutes WLAN, es ist also ein prima Arbeitsplatz. An der Promenade gibt es außerdem genug nette Cafés, in denen du arbeiten kannst." },
+    { "vraag": "Kann ich eine Option auf die Termine nehmen?", "antwoord": "Klar! Schreib einfach eine E-Mail an casapertodomar@gmail.com." }
+  ]
+}

@@ -1,0 +1,19 @@
+---
+// Logo B (golven, naam, visje en tagline) in een lichte of donkere versie; gebruikt de symbolen uit Symbolen.astro.
+interface Props { donker?: boolean; class?: string }
+const { donker = false, class: cls } = Astro.props;
+const k = donker
+  ? { golf1: '#c9b98a', golf2: '#fdfaf3', lijn: '#fdfaf3', vis: '#fdfaf3', naam: '#fdfaf3', tag: '#e7a77a' }
+  : { golf1: '#776937', golf2: '#403204', lijn: '#776937', vis: '#1f1c18', naam: '#403204', tag: '#a85d2c' };
+---
+<svg class={cls} viewBox="0 0 400 120" role="img" aria-label="Casa Perto do Mar – A fisherman’s house among locals">
+  <g transform="translate(8 26) scale(.3)">
+    <use href="#golf" y="0" width="240" height="34" color={k.golf1} />
+    <use href="#golf" y="56" width="240" height="34" color={k.golf2} />
+    <use href="#golf" y="112" width="240" height="34" color={k.golf1} />
+  </g>
+  <line x1="92" y1="28" x2="92" y2="92" stroke={k.lijn} stroke-opacity=".35" />
+  <svg class="draw" x="336" y="4" width="52" height="35" viewBox="0 0 120 80" style={`color:${k.vis};overflow:visible`}><g transform="rotate(-12 60 40)"><use href="#vis" /></g></svg>
+  <text x="110" y="66" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="37" fill={k.naam}>Casa Perto do Mar</text>
+  <text x="111" y="92" font-family="Nunito Variable,Nunito,sans-serif" font-weight="400" font-size="10" textLength="270" lengthAdjust="spacing" fill={k.tag}>A FISHERMAN’S HOUSE AMONG LOCALS</text>
+</svg>

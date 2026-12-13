@@ -1,0 +1,10 @@
+{
+  "_uitleg": "Goed om te weten (NL): huisregels, slapen en annuleren/betalen; alles staat zichtbaar op de pagina.",
+  "eyebrow": "Goed om te weten",
+  "h2": "Handig voordat je boekt",
+  "groepen": [
+    { "titel": "Huisregels", "punten": ["Inchecken vanaf 16:00 uur", "Uitchecken tot 12:00 uur", "Huisdieren zijn niet toegestaan", "Binnen roken is niet toegestaan", "Door de steile trappen niet geschikt voor kinderen onder de 4 jaar en voor mensen die minder goed ter been zijn"] },
+    { "titel": "Slapen", "punten": ["2 slaapkamers: 1× tweepersoonsbed en 1× twee losse bedden die aan elkaar te koppelen zijn", "Plus een slaapbank, voor maximaal 5 personen", "2 verdiepingen met steile trappen"] },
+    { "titel": "Annuleren en betalen", "punten": ["100% terugbetaling bij annulering tot 14 dagen voor aankomst", "Betalen via iDEAL, Bancontact, Apple Pay, creditcard of factuur (uiterlijk 2 weken voor aankomst)"] }
+  ]
+}

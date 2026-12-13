@@ -1,0 +1,18 @@
+{
+  "_uitleg": "Voorzieningen (NL): 'highlights' = de grote kaartjes met icoon (icoon-namen: jacuzzi, badkamer, tv, step, bbq, airco, koffie), 'alle' = de uitklaplijst, 'verder' = de knipoog-voorzieningen.",
+  "eyebrow": "Voorzieningen",
+  "h2": "Alles voor een fijn verblijf",
+  "highlights": [
+    { "icoon": "jacuzzi", "tekst": "Jacuzzi op het dakterras" },
+    { "icoon": "badkamer", "tekst": "Twee badkamers" },
+    { "icoon": "tv", "tekst": "3 tv’s met Netflix" },
+    { "icoon": "step", "tekst": "Twee elektrische steps" },
+    { "icoon": "bbq", "tekst": "BBQ op het terras" },
+    { "icoon": "airco", "tekst": "Airconditioning" },
+    { "icoon": "koffie", "tekst": "Nespresso-koffieapparaat" }
+  ],
+  "alleLabel": "Alle voorzieningen",
+  "alle": ["Gratis wifi in het hele huis", "Verwarming", "Beddengoed", "Handdoeken", "Hamamdoeken", "Slaapbank", "Loungeset op het dakterras", "Airfryer", "Vaatwasser", "Oven", "Magnetron", "Nespresso-koffieapparaat", "Wasmachine"],
+  "verderTitel": "En verder…",
+  "verder": ["een gevulde stappenteller (Olhão ontdek je te voet)", "een praatje met de buren"]
+}
