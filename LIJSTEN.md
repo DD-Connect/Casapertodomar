@@ -61,6 +61,12 @@ Overgenomen zoals in de pdf. Wat niet aansluit op de site of de opdracht:
 - **Domein:** de site gaat uit van `https://www.casapertodomar.com`. Wordt het een ander adres, pas dan `site` aan in `astro.config.mjs` en `SITE` in `src/i18n.ts`.
 - **`/reserveer`:** de doorverwijzing staat in `public/.htaccess` en werkt pas bij Vimexx, niet lokaal.
 - **Vimexx:** controleer in je pakket of verwerkersovereenkomst de officiële bedrijfsnaam en dat de servers in Nederland staan; zo staat het nu in de privacyverklaring ("Vimexx B.V., Nederland"). Sluit ook de verwerkersovereenkomst af als Vimexx die aanbiedt.
-- **`.htaccess`:** getest kan pas worden als de site bij Vimexx staat. Werkt de site daarna niet (foutmelding 500), haal dan `.htaccess` tijdelijk weg en laat het me weten.
-- **Film:** 31 MB. Laadt pas na een klik, maar op een trage mobiele verbinding duurt starten even.
+- **`.htaccess`:** getest en in gebruik bij Vimexx. Gebruik geen check op `%{HTTPS}`: achter de proxy van Vimexx geeft dat een eindeloze doorverwijzing. http naar https regelt **Force SSL** in DirectAdmin.
+- **Film:** verkleind naar 960×540 (9 MB), zodat hij binnen de uploadlimiet van 10 MB in DirectAdmin past. Laadt pas na een klik.
 - **Lettertype logo:** de naam staat in Cormorant Garamond (gratis, Open Font License). Season wordt niet meer gebruikt.
+
+## 4. Planning
+
+- [ ] **Oude WordPress-pagina offline halen.** Als je `https://www.ddconnectmarketing.nl/casapertodomar/` offline haalt, zet er dan een **301-doorverwijzing** naar `https://www.casapertodomar.com/` op. Dan gaan bezoekers en de Google-waardering mee naar de nieuwe site. Doe dit in WordPress op ddconnectmarketing.nl, bijvoorbeeld met de plugin Redirection of Yoast/Rank Math (Redirects), of met een regel in de `.htaccess` van ddconnectmarketing.nl:
+  `Redirect 301 /casapertodomar https://www.casapertodomar.com/`
+  Controleer daarna in Google Search Console dat de oude pagina als "doorgestuurd" wordt gezien.
