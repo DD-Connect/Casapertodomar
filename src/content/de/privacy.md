@@ -44,7 +44,6 @@ Wir verkaufen deine Daten nie. Wir geben sie nur an Partner weiter, die uns beim
 - **Vimexx** (Vimexx B.V., Niederlande): hostet die Website auf Servern in den Niederlanden.
 - **Mailchimp** (Intuit Inc., USA): versendet unseren Newsletter und speichert die E-Mail-Adressen der Abonnenten.
 - **Google** (Google Ireland Limited): Google Analytics (nur mit Einwilligung) und Google Maps (nur wenn du auf ‚Karte anzeigen‘ klickst). Außerdem nutzen wir Gmail für unsere E-Mails.
-- **Privilege Home**, unsere portugiesische Hausverwaltung in Olhão, soweit dies für deinen Aufenthalt nötig ist, zum Beispiel für die Abrechnung der Kurtaxe bei Ankunft.
 - **Behörden**, wenn wir gesetzlich dazu verpflichtet sind.
 
 Einige dieser Partner verarbeiten Daten außerhalb des Europäischen Wirtschaftsraums, insbesondere in den USA. Das geschieht nur mit geeigneten Garantien, etwa dem EU-US Data Privacy Framework oder den Standardvertragsklauseln der Europäischen Kommission.

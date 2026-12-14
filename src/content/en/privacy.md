@@ -44,7 +44,6 @@ We never sell your data. We only share it with parties that help us run the webs
 - **Vimexx** (Vimexx B.V., the Netherlands): hosts the website on servers in the Netherlands.
 - **Mailchimp** (Intuit Inc., United States): sends our newsletter and stores the email addresses of subscribers.
 - **Google** (Google Ireland Limited): Google Analytics (only with your consent) and Google Maps (only if you click 'Show map'). We also use Gmail for our email.
-- **Privilege Home**, our Portuguese property manager in Olhão, insofar as necessary for your stay, for example collecting the tourist tax on arrival.
 - **Public authorities**, if we are legally required to do so.
 
 Some of these parties process data outside the European Economic Area, in particular in the United States. This only happens with appropriate safeguards, such as the EU-US Data Privacy Framework or the European Commission's standard contractual clauses.

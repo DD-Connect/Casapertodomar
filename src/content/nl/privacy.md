@@ -44,7 +44,6 @@ We verkopen je gegevens nooit. We delen ze alleen met partijen die ons helpen de
 - **Vimexx** (Vimexx B.V., Nederland): host de website op servers in Nederland.
 - **Mailchimp** (Intuit Inc., Verenigde Staten): verstuurt onze nieuwsbrief en bewaart de e-mailadressen van inschrijvers.
 - **Google** (Google Ireland Limited): Google Analytics (alleen na toestemming) en Google Maps (alleen als je op 'Toon kaart' klikt). Daarnaast gebruiken we Gmail voor onze e-mail.
-- **Privilege Home**, onze Portugese beheerder in Olhão, voor zover dat nodig is voor je verblijf, bijvoorbeeld de afrekening van de toeristenbelasting bij aankomst.
 - **Overheidsinstanties**, als we daartoe wettelijk verplicht zijn.
 
 Sommige van deze partijen verwerken gegevens buiten de Europese Economische Ruimte, met name in de Verenigde Staten. Dat gebeurt alleen met passende waarborgen, zoals het EU-VS Data Privacy Framework of standaardcontractbepalingen van de Europese Commissie.
