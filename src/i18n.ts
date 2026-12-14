@@ -22,7 +22,7 @@ export const TELEFOON = '+31 6 10557842';
 export const TELEFOON_LINK = '+31610557842';
 export const INSTAGRAM = 'https://www.instagram.com/casapertodomar/';
 export const AL_NUMMER = '122195/AL';
-export const GA_ID = 'G-817L2YX18E';
+export const GA_ID = 'G-VY8Q4W1R9P';
 export const MAILCHIMP =
   'https://casapertodomar.us4.list-manage.com/subscribe/post?u=bfede028c14e4dad243243647&id=93683a3fde&f_id=001c6ceaf0';
 export const ADRES = {
