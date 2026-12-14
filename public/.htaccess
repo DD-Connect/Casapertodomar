@@ -7,14 +7,17 @@ DirectoryIndex index.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Altijd via https en met www.
-  RewriteCond %{HTTPS} !=on [OR]
+  # Altijd met www. (en dan meteen via https).
+  # Let op: bij Vimexx staat er een proxy voor de server, waardoor %{HTTPS} nooit "on" is.
+  # Een check op %{HTTPS} geeft daar een eindeloze doorverwijzing. http -> https regelt
+  # "Force SSL" in DirectAdmin; hieronder alleen als de proxy expliciet "http" meldt.
   RewriteCond %{HTTP_HOST} !^www\. [NC]
-  RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
-  RewriteRule ^ https://www.%1%{REQUEST_URI} [R=301,L,NE]
+  RewriteRule ^ https://www.casapertodomar.com%{REQUEST_URI} [R=301,L,NE]
+  RewriteCond %{HTTP:X-Forwarded-Proto} =http [NC]
+  RewriteRule ^ https://www.casapertodomar.com%{REQUEST_URI} [R=301,L,NE]
 
   # Korte link voor Instagram en e-mail: /reserveer gaat naar het boekingsblok.
-  RewriteRule ^reserveer/?$ /#boeken [R=301,L,NE]
+  RewriteRule ^reserveer/?$ https://www.casapertodomar.com/#boeken [R=301,L,NE]
 </IfModule>
 
 # Pagina die niet bestaat: terug naar de Nederlandse startpagina.
