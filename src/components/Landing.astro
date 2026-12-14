@@ -182,11 +182,13 @@ const mailFotoshoot = `mailto:${EMAIL}?subject=${encodeURIComponent(tx.fotoshoot
         <!-- Workation en fotoshoots -->
         <div class="wk-duo">
           <section class="workation" id="workation" aria-labelledby="wk-h">
-            <svg class="draw laptop" aria-hidden="true"><use href="#laptop" /></svg>
-            <p class="eyebrow">{tx.workation.eyebrow}</p>
-            <h2 id="wk-h">{tx.workation.h2}</h2>
-            <p>{tx.workation.tekst}</p>
-            <a class="btn" href={mailWorkation} data-track="email_klik" data-plek="workation">{tx.workation.knop}</a>
+            <div class="wk-tekst">
+              <p class="eyebrow">{tx.workation.eyebrow}</p>
+              <h2 id="wk-h">{tx.workation.h2}</h2>
+              <p>{tx.workation.tekst}</p>
+              <a class="btn" href={mailWorkation} data-track="email_klik" data-plek="workation">{tx.workation.knop}</a>
+            </div>
+            <Foto naam="werkplek-terras" lang={lang} class="wk-foto" sizes="(min-width: 1000px) 480px, 90vw" widths={[400, 600, 900, 1200]} />
           </section>
           <section class="fotoshoot" id="fotoshoot" aria-labelledby="fs-h">
             <Foto naam="gang-gewelf" lang={lang} class="fs-foto" sizes="(min-width: 1000px) 260px, 90vw" widths={[300, 520, 800]} />

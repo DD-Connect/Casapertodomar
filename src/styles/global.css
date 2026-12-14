@@ -222,8 +222,12 @@ details.all li{margin-bottom:6px;break-inside:avoid}
 .workation{margin-top:8px;background:var(--linnen);border-radius:20px;padding:32px 24px;position:relative;overflow:hidden}
 @media(min-width:700px){.workation{padding:40px}}
 .workation p{max-width:58ch}
-.workation .laptop{position:absolute;right:20px;top:24px;width:90px;height:64px;opacity:.9}
-@media(max-width:600px){.workation .laptop{width:64px;height:46px;right:14px;top:16px}}
+.workation{display:grid;gap:22px}
+.workation .wk-foto,.workation picture{display:block;width:100%}
+.workation img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:60% 50%;border-radius:14px}
+.workation{grid-template-rows:auto 1fr}
+.workation .wk-foto,.workation picture{align-self:end}
+@media(min-width:700px){.workation img{aspect-ratio:3/2}}
 
 /* ── fotoshoot (klein blok naast workation) ── */
 .wk-duo{display:grid;gap:16px}
@@ -237,8 +241,6 @@ details.all li{margin-bottom:6px;break-inside:avoid}
 .fotoshoot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 55%;border-radius:14px;margin-bottom:18px}
 @media(min-width:1000px){.fotoshoot img{aspect-ratio:4/5}}
 .fotoshoot .camera{width:48px;height:36px;margin-bottom:12px;opacity:.9}
-.workation h2,.workation .eyebrow{padding-right:100px}
-@media(max-width:600px){.workation h2{padding-right:0}.workation .eyebrow{padding-right:72px}}
 
 /* ── goed om te weten ── */
 .weten{display:grid;gap:16px;margin-top:20px}
