@@ -22,7 +22,7 @@ De film staat in `public/video/casa-perto-do-mar.mp4` (31 MB, 1280 × 720, 2:23)
 Er staan geen `[NOG AANVULLEN]`-teksten meer zichtbaar op de site. Wel ontbreekt nog:
 
 - **Link naar de reviews op Bijzonderplekje:** zet de URL bij `link` in `src/content/reviews/reviews.json`, dan wordt "Bijzonderplekje" klikbaar.
-- **Links naar jullie pagina's op Bijzonder Plekje en Spots & Spaces:** de logo's onderaan zijn nu niet klikbaar. Geef me de adressen, dan maak ik er links van.
+- **Links naar jullie pagina's op Bijzonder Plekje en Spots & Spaces:** Bijzonder Plekje linkt naar https://bijzonderplekje.nl/casa-perto-do-mar/ (14 december 2026). Spots & Spaces: adres nog nodig.
 - **Google-reviews:** kun je later met de hand toevoegen in `reviews.json`.
 - **GA4-instellingen:** markeer in GA4 de belangrijkste gebeurtenissen als "Belangrijke gebeurtenis" (zie README).
 
