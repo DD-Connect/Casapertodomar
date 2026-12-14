@@ -91,6 +91,7 @@ body.menu-open{overflow:hidden}
   .gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;height:min(560px,62vh);overflow:hidden}
   .gal figure{aspect-ratio:auto}
   .gal figure:first-child{grid-row:span 2}
+  .gal figure:nth-child(n+6){display:none} /* blok toont 5 foto's; de rest staat in "Bekijk alle foto's" en in de swipe op mobiel */
   .gal img{transition:transform .8s cubic-bezier(.4,0,.2,1)}
   .gal figure:hover img{transform:scale(1.03)}
   .dots{display:none}

@@ -5,7 +5,10 @@
     "terras-bbq",
     "woonkamer",
     "slaapkamer-1",
-    "keuken"
+    "keuken",
+    "steps-haven",
+    "olhao-straat-bougainville",
+    "gang-bankje"
   ],
   "alle": [
     "dakterras-jacuzzi",
@@ -21,7 +24,10 @@
     "trap",
     "hal",
     "gang",
-    "voordeur"
+    "voordeur",
+    "gang-bankje",
+    "steps-haven",
+    "olhao-straat-bougainville"
   ],
   "alt": {
     "dakterras-jacuzzi": {
@@ -108,6 +114,21 @@
       "nl": "Witte gang met gewelfde bakstenen plafonds, natuurstenen muur en houten bankjes met strandlakens",
       "en": "White hallway with vaulted brick ceilings, a natural stone wall and wooden benches with beach towels",
       "de": "Weißer Flur mit gewölbten Ziegeldecken, Natursteinwand und Holzbänken mit Strandtüchern"
+    },
+    "steps-haven": {
+      "nl": "Twee elektrische steps op de geplaveide kade bij de haven van Olhão, met zeilboten en zon boven de Ria Formosa",
+      "en": "Two electric scooters on the cobbled quay at Olhão harbour, with sailing boats and sun over the Ria Formosa",
+      "de": "Zwei E-Scooter auf dem gepflasterten Kai am Hafen von Olhão, mit Segelbooten und Sonne über der Ria Formosa"
+    },
+    "olhao-straat-bougainville": {
+      "nl": "Zonnig straatje in Olhão met witte huizen, blauwe deuren en roze bougainville",
+      "en": "Sunny lane in Olhão with white houses, blue doors and pink bougainvillea",
+      "de": "Sonnige Gasse in Olhão mit weißen Häusern, blauen Türen und pinker Bougainvillea"
+    },
+    "gang-bankje": {
+      "nl": "Witte gang met gewelfd bakstenen plafond, verlichte natuurstenen muur en houten bankje",
+      "en": "White hallway with vaulted brick ceiling, lit natural stone wall and wooden bench",
+      "de": "Weißer Flur mit gewölbter Ziegeldecke, beleuchteter Natursteinwand und Holzbank"
     }
   }
 }
