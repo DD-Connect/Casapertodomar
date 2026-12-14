@@ -51,6 +51,7 @@ Overgenomen zoals in de pdf. Wat niet aansluit op de site of de opdracht:
 
 ### Smoobu
 
+- **Betaalmethoden:** Bancontact staat aan in Smoobu (bevestigd 14 december 2026). De site noemt iDEAL, Bancontact, Apple Pay, creditcard en factuur.
 - **Boekingsmodule werkt in alle drie de talen** (getest in de browser op `/`, `/en/` en `/de/`). Maar Smoobu stuurt alle drie door naar hetzelfde adres (`booking.smoobu.com/9A1022388`) en toont de velden ("Aankomst", "zoek") steeds in het Nederlands. De taal van de module stel je in Smoobu in; de site kan dat niet overschrijven.
 - **Doorsturen na een boeking / GA4:** of Smoobu na een geslaagde boeking naar een eigen bedankpagina kan sturen of een GA4-gebeurtenis kan afvuren, heb ik niet kunnen controleren (dat zit achter je Smoobu-login). Kijk in Smoobu bij de instellingen van de Booking Engine of er een "redirect-URL na boeking" of een veld voor Google Analytics is. Is dat er, dan maak ik een bedankpagina aan. Zo niet, dan meet de site alleen de klik op de boekknop (`boek_klik`), niet de afgeronde boeking.
 - **Cookies van Smoobu:** de kalender en de module laden zonder toestemming, omdat ze nodig zijn om te boeken. De cookiemelding noemt Smoobu. Of Smoobu zelf cookies plaatst, heb ik niet kunnen vaststellen; zet het in elk geval in de privacyverklaring.
