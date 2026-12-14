@@ -34,7 +34,7 @@ Herschreven voor Casa Perto do Mar (13 december 2026), op basis van de oude verk
 
 - **Verantwoordelijke:** ingevuld (14 december 2026): Dorine Dijsselhof en Marcel Schepers, correspondentieadres Welsummerweg 31, 7722 RP Dalfsen. Geen KvK-nummer van toepassing.
 - **Privilege Home:** op verzoek uit de privacyverklaring gehaald (14 december 2026). In de algemene voorwaarden staan ze nog bij de toeristenbelasting.
-- **Geboortedatum en -plaats:** komen uit artikel 3 van je algemene voorwaarden. Vraag je die echt (bijvoorbeeld voor de Portugese gastenregistratie)? Zo niet, haal ze uit beide teksten.
+- **Geboortedatum en -plaats:** blijven staan (besloten 14 december 2026), in lijn met artikel 3 van de algemene voorwaarden.
 - **Bewaartermijnen:** twee jaar voor berichten zonder boeking en 14 maanden voor Google Analytics zijn voorstellen. Stel Google Analytics in op 14 maanden (Beheer › Gegevensbewaring), of pas de tekst aan.
 - **Juridische check:** ik ben geen jurist. Laat de tekst bij twijfel nalezen, zeker omdat het huis in Portugal staat.
 
