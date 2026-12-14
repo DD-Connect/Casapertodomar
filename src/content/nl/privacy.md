@@ -12,8 +12,8 @@ Casa Perto do Mar is ons vakantiehuis in het historische centrum van Olhão (Por
 
 Verantwoordelijk voor de verwerking van je persoonsgegevens:
 
-- Casa Perto do Mar, Marcel en Dorine
-- [NOG AANVULLEN: volledige namen en correspondentieadres van de verantwoordelijke(n), en eventueel KvK-nummer]
+- Casa Perto do Mar, Dorine Dijsselhof en Marcel Schepers
+- Correspondentieadres: Welsummerweg 31, 7722 RP Dalfsen, Nederland
 - Adres van het vakantiehuis: Rua Dr. Manuel Eusébio Ramires 67, 8700-458 Olhão, Portugal
 - AL-registratienummer: 122195/AL
 - E-mail: [casapertodomar@gmail.com](mailto:casapertodomar@gmail.com)

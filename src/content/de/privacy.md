@@ -12,8 +12,8 @@ Die Casa Perto do Mar ist unser Ferienhaus in der historischen Altstadt von Olh�
 
 Verantwortlich für die Verarbeitung deiner personenbezogenen Daten:
 
-- Casa Perto do Mar, Marcel und Dorine
-- [NOG AANVULLEN: vollständige Namen und Postanschrift der Verantwortlichen sowie ggf. Handelsregisternummer]
+- Casa Perto do Mar, Dorine Dijsselhof und Marcel Schepers
+- Postanschrift: Welsummerweg 31, 7722 RP Dalfsen, Niederlande
 - Adresse des Ferienhauses: Rua Dr. Manuel Eusébio Ramires 67, 8700-458 Olhão, Portugal
 - AL-Registrierungsnummer: 122195/AL
 - E-Mail: [casapertodomar@gmail.com](mailto:casapertodomar@gmail.com)

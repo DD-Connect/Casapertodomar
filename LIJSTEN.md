@@ -32,7 +32,7 @@ Er staan geen `[NOG AANVULLEN]`-teksten meer zichtbaar op de site. Wel ontbreekt
 
 Herschreven voor Casa Perto do Mar (13 december 2026), op basis van de oude verklaring van DD connect marketing. Nu genoemd: Smoobu, Vimexx (hosting in Nederland), Mailchimp, Google Analytics 4 (na toestemming), Google Maps (na klik), Gmail, Privilege Home, de eigen film en Instagram-links. EN en DE zijn vertalingen; de Nederlandse versie is leidend. Nog na te lopen:
 
-- **[NOG AANVULLEN] verantwoordelijke:** volledige namen en een correspondentieadres (en eventueel KvK-nummer) van Marcel en Dorine. Nu staat er alleen "Casa Perto do Mar, Marcel en Dorine" plus het adres van het huis.
+- **Verantwoordelijke:** ingevuld (14 december 2026): Dorine Dijsselhof en Marcel Schepers, correspondentieadres Welsummerweg 31, 7722 RP Dalfsen. Geen KvK-nummer van toepassing.
 - **Privilege Home:** controleer of zij gastgegevens van jullie krijgen. Zo niet, haal ze uit artikel 3.
 - **Geboortedatum en -plaats:** komen uit artikel 3 van je algemene voorwaarden. Vraag je die echt (bijvoorbeeld voor de Portugese gastenregistratie)? Zo niet, haal ze uit beide teksten.
 - **Bewaartermijnen:** twee jaar voor berichten zonder boeking en 14 maanden voor Google Analytics zijn voorstellen. Stel Google Analytics in op 14 maanden (Beheer › Gegevensbewaring), of pas de tekst aan.
